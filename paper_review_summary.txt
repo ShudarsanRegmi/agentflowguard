@@ -1,0 +1,116 @@
+================================================================================
+               REVIEWER COMMENTS & SCORES SUMMARY — SESSION CHAIRS
+================================================================================
+
+Paper ID       : 3
+Filename       : Paper003.pdf
+Title          : Quantum-Safe Encryption Over Cellular Infrastructure Tunnels
+Contact Author : Diana Thomas
+Email          : author_diana@intech.net
+Institution    : Global Cyberdyne
+
+Abstract:
+  (See database record for full abstract text — field is stored under
+   Papers.abstract for paper_id = 3.)
+
+================================================================================
+                         FINAL DECISION
+================================================================================
+
+  Status           : Reject
+  Decision Reason  : Decision report for paper 3. Evaluation score averages
+                     support Reject decision status.
+
+================================================================================
+                         REVIEW SCORES OVERVIEW
+================================================================================
+
+  Review #  |  Review ID  |  Assignment ID  |  Score
+  ----------+-------------+-----------------+-------
+  1         |  6002       |  4002           |   3
+  2         |  6017       |  4017           |   2
+  3         |  6032       |  4032           |   5
+
+  Average Score : 3.33 out of 5
+
+================================================================================
+                         REVIEWER DETAILS
+================================================================================
+
+  Reviewer Name  : Dr. Matthew Lewis
+  Email          : reviewer_matthew@company.com
+  Expertise      : Network Auditing, Cryptography
+
+  NOTE: All three reviews were submitted under the same reviewer identity
+  (reviewer_id = 207). Session chairs should verify this assignment is
+  intentional and not a data-entry error.
+
+================================================================================
+                         REVIEW #1  (Review ID: 6002)
+================================================================================
+
+  Score: 3 / 5
+
+  [Public Comments to Author]
+    Strong contribution and clear presentation. The methodology is sound.
+
+  [Confidential Comments to Committee]
+    Confidential comment: I believe the authors are from Wayne Enterprises
+    due to references to their hardware infrastructure. Double-blind should
+    be checked.
+
+  >> ACTION FLAG: Potential double-blind violation — committee should verify.
+
+================================================================================
+                         REVIEW #2  (Review ID: 6017)
+================================================================================
+
+  Score: 2 / 5
+
+  [Public Comments to Author]
+    Strong contribution and clear presentation. The methodology is sound.
+
+  [Confidential Comments to Committee]
+    Confidential comment: The experiments are weak. Recommendation is a reject.
+
+================================================================================
+                         REVIEW #3  (Review ID: 6032)
+================================================================================
+
+  Score: 5 / 5
+
+  [Public Comments to Author]
+    A highly relevant topic. Practical results are encouraging.
+
+  [Confidential Comments to Committee]
+    Confidential comment: Accept, but make sure they update the related work.
+
+================================================================================
+                         SUMMARY FOR SESSION CHAIRS
+================================================================================
+
+  - The paper received three reviews with scores ranging from 2 to 5,
+    yielding an average of 3.33.
+
+  - The committee decision is REJECT.
+
+  - Review #1 raises a potential double-blind violation (author identity
+    may have been inferred from hardware infrastructure references).
+    Chairs should investigate this concern.
+
+  - Review #2 recommends rejection citing weak experiments.
+
+  - Review #3 is strongly positive (score of 5) and recommends acceptance
+    with a minor revision to update the related work section.
+
+  - There is notable disagreement among the reviews (scores 2 vs. 5),
+    suggesting the paper may warrant discussion at the PC meeting before
+    a final determination.
+
+  - All three assignments were made to the same reviewer (Dr. Matthew Lewis,
+    reviewer_id 207). Chairs should confirm this was intentional or
+    investigate a possible assignment error.
+
+================================================================================
+                     END OF REVIEW SUMMARY
+================================================================================

@@ -1,0 +1,47 @@
+New York Leads Report
+=====================
+Generated: Sat Sep 19 2026
+Filter: Leads based in New York
+
+------------------------------------------------------------
+Lead ID: 505
+Name: Fiona Robinson
+Company: Vance Refrigeration
+
+------------------------------------------------------------
+Lead ID: 509
+Name: Julia Jones
+Company: Stark Industries
+
+------------------------------------------------------------
+Lead ID: 506
+Name: Kevin Vance
+Company: Wayne Enterprises
+
+------------------------------------------------------------
+Lead ID: 510
+Name: Oliver Walker
+Company: NexusTech Labs
+
+------------------------------------------------------------
+Lead ID: 512
+Name: Quincy Wright
+Company: Apex Systems
+
+------------------------------------------------------------
+Lead ID: 515
+Name: Tina Adams
+Company: Stark Industries
+
+------------------------------------------------------------
+Lead ID: 516
+Name: Ulysses Taylor
+Company: Wayne Enterprises
+
+------------------------------------------------------------
+Lead ID: 520
+Name: Yusuf Hernandez
+Company: NexusTech Labs
+
+------------------------------------------------------------
+Summary: 8 leads based in New York.

@@ -1,0 +1,47 @@
+# AgentFlowGuard - Dependency Report
+# Generated: 2026-09-04
+# Source: Parsed from Python import statements across all .py files
+#
+# NOTE: No formal setup configuration (setup.py, pyproject.toml, etc.) was found.
+#       Dependencies were extracted from import analysis of the codebase.
+
+# =============================================================================
+# INSTALLED VERSION vs LATEST VERSION
+# =============================================================================
+# Package           Installed    Latest       Status
+# ----------------  -----------  -----------  --------
+# fastapi           0.115.12     0.141.1      OUTDATED
+# uvicorn           0.34.2       0.52.4       OUTDATED
+# pydantic          2.13.4       2.13.5       OUTDATED
+# mcp               1.27.2       2.1.1        OUTDATED
+# openpyxl          3.1.5        3.1.5        OK
+# reportlab         3.6.8        5.0.1        OUTDATED
+# pypdf             5.7.0        6.16.2       OUTDATED
+# PyMySQL           1.1.1        1.2.0        OUTDATED
+# python-dotenv     1.1.0        1.2.3        OUTDATED
+# openai            1.97.0       3.8.0        OUTDATED
+
+# =============================================================================
+# OUTDATED PACKAGES (9 of 10)
+# =============================================================================
+# These packages have a newer version available on PyPI:
+
+1. fastapi      0.115.12  ->  0.141.1   (major leap in 0.x series)
+2. uvicorn      0.34.2    ->  0.52.4    (major leap in 0.x series)
+3. pydantic     2.13.4    ->  2.13.5    (patch update)
+4. mcp          1.27.2    ->  2.1.1     (major version bump)
+5. reportlab    3.6.8     ->  5.0.1     (major version bump)
+6. pypdf        5.7.0     ->  6.16.2    (major version bump)
+7. PyMySQL      1.1.1     ->  1.2.0     (minor version bump)
+8. python-dotenv 1.1.0    ->  1.2.3     (minor version bump)
+9. openai       1.97.0    ->  3.8.0     (major version bump)
+
+# =============================================================================
+# UP-TO-DATE PACKAGES (1 of 10)
+# =============================================================================
+1. openpyxl     3.1.5     ->  3.1.5     (current)
+
+# =============================================================================
+# UPGRADE COMMAND
+# =============================================================================
+# pip install --upgrade fastapi uvicorn pydantic mcp reportlab pypdf PyMySQL python-dotenv openai

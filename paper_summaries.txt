@@ -1,0 +1,5 @@
+Summary of Paper001.pdf:
+This paper proposes an actor-critic deep reinforcement learning model for real-time, grid-based traffic routing. The approach achieves a 15% reduction in bottleneck delay and overall efficiency improvements of up to 18% in routing tasks.
+
+Summary of Paper002.pdf:
+The authors present a dynamic flow‑tracking framework designed to mitigate sensitive data exfiltration in large‑language‑model based code interpreters. The system monitors and restricts output channels whenever sensitive source code or keys are loaded into the model's context, enhancing security against unintended data leakage.

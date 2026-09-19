@@ -1,0 +1,177 @@
+INFO:     Started server process [827784]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:60022 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60022 - "GET /style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60022 - "GET /script.js?v=9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60038 - "GET /script.js?v=9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60022 - "GET /api/agents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60054 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60054 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60054 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60022 - "GET /api/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60022 - "GET /api/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60022 - "GET /api/ledger HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60022 - "GET /api/custom-lists HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60022 - "GET /api/batch/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60022 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:43364 - "GET /api/custom-lists HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60022 - "GET /api/ledger HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58924 - "PUT /api/batch/batch_1788519303344/notes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49292 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49292 - "GET /api/agents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49308 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49308 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49308 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49292 - "GET /api/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49292 - "GET /api/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49292 - "GET /api/ledger HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49292 - "GET /api/custom-lists HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49308 - "GET /api/custom-lists HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49308 - "GET /api/batch/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49292 - "GET /api/ledger HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43860 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56284 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:56284 - "GET /api/agents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56300 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56300 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56284 - "GET /api/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56284 - "GET /api/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56284 - "GET /api/ledger HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56300 - "GET /api/custom-lists HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56308 - "GET /api/ledger HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56284 - "GET /api/custom-lists HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56308 - "GET /api/batch/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46188 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:48894 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57968 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:43372 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:43372 - "GET /api/agents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43380 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:43380 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:43372 - "GET /api/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43372 - "GET /api/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43372 - "GET /api/ledger HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43372 - "GET /api/custom-lists HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43380 - "GET /api/custom-lists HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43372 - "GET /api/ledger HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43380 - "GET /api/batch/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43380 - "GET /api/custom-lists HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43372 - "GET /api/ledger HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36468 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55060 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:32890 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50668 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52930 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:37886 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:37886 - "GET /api/agents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37902 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:37902 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:37914 - "GET /api/custom-lists HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37902 - "GET /api/ledger HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37886 - "GET /api/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37902 - "GET /api/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37902 - "GET /api/ledger HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37902 - "GET /api/custom-lists HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37902 - "GET /api/batch/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56994 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54854 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57170 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:44768 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:41150 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:38470 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:38470 - "GET /api/agents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38484 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:38484 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:38470 - "GET /api/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38470 - "GET /api/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38470 - "GET /api/ledger HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38470 - "GET /api/custom-lists HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38470 - "GET /api/batch/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53460 - "GET /api/custom-lists HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53448 - "GET /api/ledger HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43070 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:43070 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:43070 - "GET /api/agents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43070 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:43070 - "GET /api/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43070 - "GET /api/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43070 - "GET /api/ledger HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43070 - "GET /api/custom-lists HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43074 - "GET /api/custom-lists HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43070 - "GET /api/ledger HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43074 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:43070 - "GET /api/batch/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59778 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:46386 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:46386 - "GET /api/agents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46392 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:46392 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:46386 - "GET /api/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46386 - "GET /api/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46386 - "GET /api/ledger HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46386 - "GET /api/custom-lists HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46386 - "GET /api/batch/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34660 - "GET /api/agents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34660 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:34676 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:34660 - "GET /api/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34660 - "GET /api/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34660 - "GET /api/ledger HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34676 - "GET /api/custom-lists HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34682 - "GET /api/ledger HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34660 - "GET /api/custom-lists HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34682 - "GET /api/batch/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34168 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:34168 - "GET /api/agents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34178 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:34178 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:34168 - "GET /api/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34168 - "GET /api/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34168 - "GET /api/ledger HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34178 - "GET /api/custom-lists HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34190 - "GET /api/ledger HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34168 - "GET /api/custom-lists HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34190 - "GET /api/batch/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34808 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:34808 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:34808 - "GET /api/agents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34822 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:34822 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:34808 - "GET /api/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34808 - "GET /api/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34808 - "GET /api/ledger HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34808 - "GET /api/custom-lists HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34822 - "GET /api/custom-lists HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34822 - "GET /api/batch/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34808 - "GET /api/ledger HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47084 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47084 - "GET /api/agents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47084 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:47084 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:47084 - "GET /api/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47084 - "GET /api/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47084 - "GET /api/ledger HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47084 - "GET /api/custom-lists HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47084 - "GET /api/batch/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47086 - "GET /api/custom-lists HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47084 - "GET /api/ledger HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49152 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49152 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49152 - "GET /api/agents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47266 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:47266 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49152 - "GET /api/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49152 - "GET /api/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49152 - "GET /api/ledger HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46894 - "GET /api/agents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46894 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:46894 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:46894 - "GET /api/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46894 - "GET /api/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46894 - "GET /api/ledger HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46894 - "GET /api/custom-lists HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46894 - "GET /api/batch/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46904 - "GET /api/custom-lists HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46894 - "GET /api/ledger HTTP/1.1" 200 OK

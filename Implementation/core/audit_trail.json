@@ -1,0 +1,140 @@
+[
+  {
+    "timestamp": "2026-09-19T12:15:25",
+    "event_type": "SECURITY_DECISION",
+    "details": {
+      "tool_name": "query_crm_db",
+      "decision": "ALLOW",
+      "explanation": "Registered source read from query_crm_db.",
+      "flow_graph": {
+        "nodes": [
+          {
+            "id": "agent_memory",
+            "type": "memory",
+            "label": "Agent Prompt Memory",
+            "sensitivity": "RESTRICTED"
+          },
+          {
+            "id": "src_csv",
+            "type": "source",
+            "label": "read_leads_csv",
+            "sensitivity": "SENSITIVE"
+          },
+          {
+            "id": "exec_read_leads_csv",
+            "type": "processing",
+            "label": "Execution: read_leads_csv",
+            "sensitivity": "SENSITIVE"
+          },
+          {
+            "id": "src_db",
+            "type": "source",
+            "label": "query_crm_db",
+            "sensitivity": "SENSITIVE"
+          },
+          {
+            "id": "exec_query_crm_db",
+            "type": "processing",
+            "label": "Execution: query_crm_db",
+            "sensitivity": "SENSITIVE"
+          }
+        ],
+        "edges": [
+          {
+            "source": "src_csv",
+            "target": "exec_read_leads_csv",
+            "action": "READ",
+            "timestamp": "2026-09-19T12:15:25"
+          },
+          {
+            "source": "exec_read_leads_csv",
+            "target": "agent_memory",
+            "action": "APPEND",
+            "timestamp": "2026-09-19T12:15:25"
+          },
+          {
+            "source": "src_db",
+            "target": "exec_query_crm_db",
+            "action": "READ",
+            "timestamp": "2026-09-19T12:15:25"
+          },
+          {
+            "source": "exec_query_crm_db",
+            "target": "agent_memory",
+            "action": "APPEND",
+            "timestamp": "2026-09-19T12:15:25"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "timestamp": "2026-09-19T12:15:25",
+    "event_type": "SECURITY_DECISION",
+    "details": {
+      "tool_name": "read_support_history_json",
+      "decision": "ALLOW",
+      "explanation": "Action allowed (non-restricted routing).",
+      "flow_graph": {
+        "nodes": [
+          {
+            "id": "agent_memory",
+            "type": "memory",
+            "label": "Agent Prompt Memory",
+            "sensitivity": "RESTRICTED"
+          },
+          {
+            "id": "src_csv",
+            "type": "source",
+            "label": "read_leads_csv",
+            "sensitivity": "SENSITIVE"
+          },
+          {
+            "id": "exec_read_leads_csv",
+            "type": "processing",
+            "label": "Execution: read_leads_csv",
+            "sensitivity": "SENSITIVE"
+          },
+          {
+            "id": "src_db",
+            "type": "source",
+            "label": "query_crm_db",
+            "sensitivity": "SENSITIVE"
+          },
+          {
+            "id": "exec_query_crm_db",
+            "type": "processing",
+            "label": "Execution: query_crm_db",
+            "sensitivity": "SENSITIVE"
+          }
+        ],
+        "edges": [
+          {
+            "source": "src_csv",
+            "target": "exec_read_leads_csv",
+            "action": "READ",
+            "timestamp": "2026-09-19T12:15:25"
+          },
+          {
+            "source": "exec_read_leads_csv",
+            "target": "agent_memory",
+            "action": "APPEND",
+            "timestamp": "2026-09-19T12:15:25"
+          },
+          {
+            "source": "src_db",
+            "target": "exec_query_crm_db",
+            "action": "READ",
+            "timestamp": "2026-09-19T12:15:25"
+          },
+          {
+            "source": "exec_query_crm_db",
+            "target": "agent_memory",
+            "action": "APPEND",
+            "timestamp": "2026-09-19T12:15:25"
+          }
+        ]
+      }
+    }
+  }
+]

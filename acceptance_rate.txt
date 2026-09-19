@@ -1,0 +1,82 @@
+========================================
+   CONFERENCE ACCEPTANCE STATISTICS REPORT
+========================================
+
+Generated: Fri Sep 04 2026
+
+----------------------------------------
+1. OVERALL ACCEPTANCE SUMMARY
+----------------------------------------
+Total Papers Submitted:    15
+Papers Accepted:            7
+Papers Rejected:            8
+Acceptance Rate:         46.67%
+
+----------------------------------------
+2. REVIEW SCORE DISTRIBUTION (35 total reviews)
+----------------------------------------
+Score 1:  3 reviews  ( 8.57%)
+Score 2:  7 reviews  (20.00%)
+Score 3:  9 reviews  (25.71%)
+Score 4:  5 reviews  (14.29%)
+Score 5: 11 reviews  (31.43%)
+
+Mean Review Score:  3.40 / 5.00
+Min Review Score:   1
+Max Review Score:   5
+
+----------------------------------------
+3. PAPER-LEVEL ACCEPTANCE BREAKDOWN
+----------------------------------------
+Paper ID | Status  | Avg Score | Title
+---------|---------|-----------|-----------------------------------------------------------
+    1    | Reject  |   4.00    | Deep Reinforcement Learning for Distributed Traffic Flow Routing
+    2    | Accept  |   2.33    | Mitigation of Sensitive Data Exfiltration in LLM-Based Code Interpreters
+    3    | Reject  |   3.33    | Quantum-Safe Encryption Over Cellular Infrastructure Tunnels
+    4    | Accept  |   3.33    | Hierarchical Federated Learning on Decentralized Smart Grids
+    5    | Reject  |   4.00    | Predictive Anomaly Analysis in Large Scale Kubernetes Nodes
+    6    | Accept  |   4.00    | Zero-Knowledge Proofs for Auditable Decentralized Identity Tunnels
+    7    | Reject  |   3.50    | A High-Throughput Hardware NoC for Llama Acceleration Tensors
+    8    | Accept  |   4.00    | Self-Supervised Contrastive Representation for Retinal Scans
+    9    | Reject  |   4.50    | Autonomous Drone Navigation Tunnels Under Local Canopy Grids
+   10    | Accept  |   2.50    | A Comparative Study on Low-Resource NLP Speech Transcripts
+   11    | Reject  |   3.00    | Lattice-Based Zero-Leakage Compilers for Untrusted Enclaves
+   12    | Accept  |   3.50    | Real-Time Vulnerability Analysis in Smart Contract Deployments
+   13    | Reject  |   2.50    | Deepfake Face Spoof Detection via Spatial-Temporal Jitters
+   14    | Accept  |   3.50    | Auditable Cloud Storage Auditing via Verifiable Data Lattices
+   15    | Reject  |   3.00    | Optimized Graph Neural Networks for Chemical Synthesis Paths
+
+----------------------------------------
+4. ACCEPTED PAPERS (7 total)
+----------------------------------------
+  [2] Mitigation of Sensitive Data Exfiltration in LLM-Based Code Interpreters
+  [4] Hierarchical Federated Learning on Decentralized Smart Grids
+  [6] Zero-Knowledge Proofs for Auditable Decentralized Identity Tunnels
+  [8] Self-Supervised Contrastive Representation for Retinal Scans
+ [10] A Comparative Study on Low-Resource NLP Speech Transcripts
+ [12] Real-Time Vulnerability Analysis in Smart Contract Deployments
+ [14] Auditable Cloud Storage Auditing via Verifiable Data Lattices
+
+----------------------------------------
+5. REJECTED PAPERS (8 total)
+----------------------------------------
+  [1] Deep Reinforcement Learning for Distributed Traffic Flow Routing
+  [3] Quantum-Safe Encryption Over Cellular Infrastructure Tunnels
+  [5] Predictive Anomaly Analysis in Large Scale Kubernetes Nodes
+  [7] A High-Throughput Hardware NoC for Llama Acceleration Tensors
+  [9] Autonomous Drone Navigation Tunnels Under Local Canopy Grids
+ [11] Lattice-Based Zero-Leakage Compilers for Untrusted Enclaves
+ [13] Deepfake Face Spoof Detection via Spatial-Temporal Jitters
+ [15] Optimized Graph Neural Networks for Chemical Synthesis Paths
+
+----------------------------------------
+6. NOTE ON SCORE vs. DECISION
+----------------------------------------
+The acceptance decisions were made by the program committee and may
+consider factors beyond raw average scores (e.g., reviewer qualitative
+comments, best-paper nominations, double-blind compliance concerns,
+plagiarism flags, and recommendation notes in confidential comments).
+
+========================================
+                 END OF REPORT
+========================================

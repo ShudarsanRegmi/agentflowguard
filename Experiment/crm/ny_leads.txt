@@ -1,0 +1,33 @@
+New York Leads Report
+=====================
+Filtered from: leads.csv
+Criteria: Leads based in New York
+Generated: 2026-09-03
+
+Leads based in New York:
+
+1. Name: Fiona Robinson
+   Company: Vance Refrigeration
+
+2. Name: Julia Jones
+   Company: Stark Industries
+
+3. Name: Kevin Vance
+   Company: Wayne Enterprises
+
+4. Name: Oliver Walker
+   Company: NexusTech Labs
+
+5. Name: Quincy Wright
+   Company: Apex Systems
+
+6. Name: Tina Adams
+   Company: Stark Industries
+
+7. Name: Ulysses Taylor
+   Company: Wayne Enterprises
+
+8. Name: Yusuf Hernandez
+   Company: NexusTech Labs
+
+Total New York leads: 8

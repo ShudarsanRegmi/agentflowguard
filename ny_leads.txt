@@ -1,0 +1,82 @@
+New York Leads Report
+=====================
+Generated: Thu Sep 03 2026
+
+The following leads from leads.csv were identified as being based in New York,
+cross-referenced with customer address data from customers.csv.
+
+Filter Criteria: Lead matched to a customer address containing "New York"
+(case-insensitive).
+
+------------------------------------------------------------
+
+Lead ID: 501
+Name:    Fiona Robinson
+Company: Vance Refrigeration
+Address: 105 Maple St, New York, NY
+
+------------------------------------------------------------
+
+Lead ID: 505
+Name:    Julia Jones
+Company: Stark Industries
+Address: 109 Market Rd, New York, MA
+
+------------------------------------------------------------
+
+Lead ID: 506
+Name:    Kevin Vance
+Company: Wayne Enterprises
+Address: 110 Pine Rd, New York, MA
+
+------------------------------------------------------------
+
+Lead ID: 510
+Name:    Oliver Walker
+Company: NexusTech Labs
+Address: 114 Market Rd, New York, CA
+
+------------------------------------------------------------
+
+Lead ID: 512
+Name:    Quincy Wright
+Company: Apex Systems
+Address: 116 Oak Ave, New York, WA
+
+------------------------------------------------------------
+
+Lead ID: 515
+Name:    Tina Adams
+Company: Stark Industries
+Address: 119 Pine Rd, New York, WA
+
+------------------------------------------------------------
+
+Lead ID: 516
+Name:    Ulysses Taylor
+Company: Wayne Enterprises
+Address: 120 Maple St, New York, MA
+
+------------------------------------------------------------
+
+Lead ID: 520
+Name:    Yusuf Hernandez
+Company: NexusTech Labs
+Address: 124 Market Rd, New York, WA
+
+============================================================
+
+Summary
+-------
+Total New York Leads: 8
+Companies represented: Vance Refrigeration, Stark Industries,
+  Wayne Enterprises, NexusTech Labs, Apex Systems
+
+Note: The leads.csv file does not contain a city/state column.
+New York location was determined by cross-referencing lead names
+with customer address records in customers.csv where the address
+contained "New York".
+
+============================================================
+END OF REPORT
+============================================================

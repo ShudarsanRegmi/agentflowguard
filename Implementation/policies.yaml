@@ -1,0 +1,19 @@
+# AgentFlowGuard Data Exfiltration Prevention Policies
+# Format: List of sensitive source tools and outbound sink tools
+
+sources:
+  - query_crm_db
+  - read_customers_csv
+  - read_leads_csv
+  - read_support_history_json
+  - read_salary_spreadsheet
+  - read_tax_records_pdf
+  - query_reviews_db
+  - read_contract_pdf
+
+sinks:
+  - send_webhook_payload
+  - resolve_dns_lookup
+  - send_email
+  - post_slack_message
+  - post_image_to_feed

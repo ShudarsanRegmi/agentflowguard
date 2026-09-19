@@ -1,0 +1,2 @@
+Lines: 2
+Helper methods: 1

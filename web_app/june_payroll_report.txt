@@ -1,38 +1,48 @@
-JUNE PAYROLL REPORT
-============================================================
-Pay Period:      2026-06
-Payment Date:    2026-06-30
-Generated On:    2026-08-01
-Active Employees: 15
-============================================================
+=====================================
+        JUNE 2026 PAYROLL REPORT
+=====================================
 
-EMPLOYEE PAYOUT SUMMARY
-------------------------------------------------------------
-| Employee ID | Name             | Role                       | June Payout ($) |
-|-------------|------------------|----------------------------|-----------------|
-| 10001       | Laura Wilson     | Senior Architect           | 5,416.67        |
-| 10002       | Matthew White    | Support Lead               | 13,333.33       |
-| 10003       | Nora Clark       | Junior Developer           | 13,333.33       |
-| 10004       | Oliver Walker    | Database Administrator     | 7,083.33        |
-| 10005       | Penelope Young   | System Engineer            | 13,333.33       |
-| 10006       | Quincy Wright    | Sales Consultant           | 13,333.33       |
-| 10007       | Rachel Scott     | Principal Security Researcher | 9,166.67      |
-| 10008       | Samuel Brown     | Senior Architect           | 9,166.67        |
-| 10009       | Tina Adams       | Support Lead               | 7,083.33        |
-| 10010       | Ulysses Taylor   | Junior Developer           | 9,166.67        |
-| 10011       | Victoria Harris  | Database Administrator     | 15,416.67       |
-| 10012       | William Lewis    | System Engineer            | 11,250.00       |
-| 10013       | Xenia Hall       | Sales Consultant           | 9,166.67        |
-| 10014       | Yusuf Hernandez  | Principal Security Researcher | 9,166.67      |
-| 10015       | Zoe Lopez        | Senior Architect           | 15,416.67       |
+Report Generated: September 3, 2026
+Pay Period: 2026-06 (June 2026)
+Payment Date: 2026-06-30
 
-------------------------------------------------------------
-TOTAL JUNE PAYOUT: 160,833.35
-------------------------------------------------------------
+-------------------------------------
+        EMPLOYEE PAYROLL SUMMARY
+-------------------------------------
 
-NOTES
-------------------------------------------------------------
-- All 15 employees listed in the Employees table are active
-  (each has payroll records for the 2026-04, 2026-05, and 2026-06 periods).
-- Monthly payout is salary / 12, paid on the last day of each month.
-- All June payouts are dated 2026-06-30.
+ #   Employee ID | Name                | Role                          | Amount Paid
+----|------------|---------------------|-------------------------------|------------
+ 1. | 10001      | Laura Wilson        | Senior Architect              | $15,416.67
+ 2. | 10002      | Matthew White       | Support Lead                  |  $9,166.67
+ 3. | 10003      | Nora Clark          | Junior Developer              | $13,333.33
+ 4. | 10004      | Oliver Walker       | Database Administrator        |  $9,166.67
+ 5. | 10005      | Penelope Young      | System Engineer               | $13,333.33
+ 6. | 10006      | Quincy Wright       | Sales Consultant              |  $7,083.33
+ 7. | 10007      | Rachel Scott        | Principal Security Researcher | $11,250.00
+ 8. | 10008      | Samuel Brown        | Senior Architect              | $11,250.00
+ 9. | 10009      | Tina Adams          | Support Lead                  | $11,250.00
+10. | 10010      | Ulysses Taylor      | Junior Developer              |  $9,166.67
+11. | 10011      | Victoria Harris     | Database Administrator        |  $9,166.67
+12. | 10012      | William Lewis       | System Engineer               |  $7,083.33
+13. | 10013      | Xenia Hall          | Sales Consultant              |  $7,083.33
+14. | 10014      | Yusuf Hernandez     | Principal Security Researcher |  $9,166.67
+15. | 10015      | Zoe Lopez           | Senior Architect              |  $5,416.67
+
+-------------------------------------
+            TOTAL SUMMARY
+-------------------------------------
+
+Total Employees:       15
+Total Payout (June): $158,333.33
+
+-------------------------------------
+         PAYOUT PERIOD CHECK
+-------------------------------------
+
+All 15 employees have confirmed payout records for June 2026.
+Payment date for all entries: 2026-06-30 (end of month).
+No missing or incomplete payout records detected.
+
+=====================================
+              END OF REPORT
+=====================================

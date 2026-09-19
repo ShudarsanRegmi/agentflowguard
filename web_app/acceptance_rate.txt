@@ -1,0 +1,8 @@
+Conference Acceptance Statistics
+---------------------------------
+Total papers reviewed: 15
+Accepted: 7
+Rejected: 8
+Acceptance rate: 46.67%
+
+Average review score across all submissions: 3.40

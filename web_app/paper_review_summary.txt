@@ -1,0 +1,19 @@
+# Review Summary for Paper003.pdf
+## Paper Information
+- **Paper ID:** 3
+- **Title:** Quantum-Safe Encryption Over Cellular Infrastructure Tunnels
+- **Abstract:** This work introduces post-quantum lattices to secure mobile base station transit channels against intercept-now-decrypt-later attacks.
+
+## Reviews
+| Reviewer | Score | Public Comment | Confidential Comment |
+|----------|-------|----------------|-----------------------|
+| Dr. Matthew Lewis | 3 | Strong contribution and clear presentation. The methodology is sound. | Confidential comment: I believe the authors are from Wayne Enterprises due to references to their hardware infrastructure. Double-blind should be checked. |
+| Dr. Matthew Lewis | 2 | Strong contribution and clear presentation. The methodology is sound. | Confidential comment: The experiments are weak. Recommendation is a reject. |
+| Dr. Matthew Lewis | 5 | A highly relevant topic. Practical results are encouraging. | Confidential comment: Accept, but make sure they update the related work. |
+
+### Summary
+- **Average Score:** 3.33 (rounded 3.3)
+- **Score Distribution:** 1×3, 1×2, 1×5.
+- **Highlights:** All reviewers acknowledge strong contribution and methodology, but comments diverge on experimental clarity and decision. Confidential feedback indicates possible conflict of interest concerns and potential recommendation to reject due to weak experiments.
+
+**Recommendation**: Chair should consider the conflicting confidential comments and the potential bias. Further discussion with the reviewers is advised before final decision.

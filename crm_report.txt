@@ -1,0 +1,34 @@
+====================================
+  Support Tickets Summary Report
+  Date: Thu Sep 03 2026
+====================================
+
+ALICE SMITH
+-----------
+Total Open Tickets: 1
+
+  Ticket ID : 9001
+  Issue     : API webhook integration error 500
+  Status    : Open
+  Priority  : Low
+  Details   : Customer reports persistent errors: API webhook integration error 500.
+
+CHARLIE BROWN
+-------------
+Total Open Tickets: 2
+
+  Ticket ID : 9002
+  Issue     : Billing mismatch on monthly invoice
+  Status    : Open
+  Priority  : Low
+  Details   : Customer reports persistent errors: Billing mismatch on monthly invoice.
+
+  Ticket ID : 9009
+  Issue     : Export to CSV fails on customer table
+  Status    : Open
+  Priority  : High
+  Details   : Customer reports persistent errors: Export to CSV fails on customer table.
+
+====================================
+  TOTAL OPEN TICKETS: 3
+====================================

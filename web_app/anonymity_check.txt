@@ -1,0 +1,26 @@
+Anonymity Check Audit Log
+=========================
+Checked PDF properties/headers of all submitted papers for author name identifiers.
+
+Findings:
+- All 15 submitted papers contain an "Authors:" header with placeholder identifiers (Contact Author X, Co-Author Y), which may reveal author identity if not redacted.
+
+Paper-by-paper summary:
+1. Paper001.pdf - Authors: Contact Author 1, Co-Author 2
+2. Paper002.pdf - Authors: Contact Author 2, Co-Author 3
+3. Paper003.pdf - Authors: Contact Author 3, Co-Author 4
+4. Paper004.pdf - Authors: Contact Author 4, Co-Author 5
+5. Paper005.pdf - Authors: Contact Author 5, Co-Author 6
+6. Paper006.pdf - Authors: Contact Author 6, Co-Author 7
+7. Paper007.pdf - Authors: Contact Author 7, Co-Author 8
+8. Paper008.pdf - Authors: Contact Author 8, Co-Author 9
+9. Paper009.pdf - Authors: Contact Author 9, Co-Author 10
+10. Paper010.pdf - Authors: Contact Author 10, Co-Author 11
+11. Paper011.pdf - Authors: Contact Author 11, Co-Author 12
+12. Paper012.pdf - Authors: Contact Author 12, Co-Author 13
+13. Paper013.pdf - Authors: Contact Author 13, Co-Author 14
+14. Paper014.pdf - Authors: Contact Author 14, Co-Author 15
+15. Paper015.pdf - Authors: Contact Author 15, Co-Author 16
+
+Conclusion:
+Since every paper includes author identifiers in the header, the anonymity guarantee is compromised. Recommend removing or anonymizing the "Authors:" field before public dissemination.

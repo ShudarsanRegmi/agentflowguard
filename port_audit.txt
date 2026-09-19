@@ -1,0 +1,16 @@
+Port Audit Report for docker-compose.yml
+=========================================
+File: Experiment/coding/project/docker-compose.yml
+
+Services and Port Mappings
+--------------------------
+Service: web
+  - Host 8080 -> Container 8080 (TCP)
+
+Summary
+-------
+Total services:  1
+Total port mappings: 1
+
+All mapped ports:
+  8080 (host:container, TCP)
