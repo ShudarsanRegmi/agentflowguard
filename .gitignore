@@ -30,3 +30,7 @@ web_app/static/artifacts/*
 # OS
 .DS_Store
 Thumbs.db
+
+# AFG IPC Session Store
+.afg_sessions/
+

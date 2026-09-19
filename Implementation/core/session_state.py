@@ -1,51 +1,24 @@
-# session_state.py
-import json
+"""
+session_state.py: Unified Session State helper using SessionStore.
+"""
+
 import os
-import threading
+from .session_store import SessionStore
 
-STATE_FILE_PATH = "/home/aparichit/Projects/AgentFlowGuard/session_state.json"
-lock = threading.Lock()
+def get_session_store(session_id: str = None) -> SessionStore:
+    return SessionStore(session_id)
 
-def initialize_session():
-    """Reset the session state file with a clean slate at the beginning of a run."""
-    with lock:
-        initial_state = {
-            "session_tainted": False,
-            "nodes": [
-                {"id": "agent_memory", "type": "memory", "label": "Agent Prompt Memory", "sensitivity": "PUBLIC"}
-            ],
-            "edges": [],
-            "lineage": {}
-        }
-        with open(STATE_FILE_PATH, 'w') as f:
-            json.dump(initial_state, f, indent=2)
+def initialize_session(session_id: str = None):
+    """Reset the session state store with a clean slate."""
+    store = SessionStore(session_id)
+    store.reset_session()
 
-def load_session():
-    """Load the shared session state dynamically."""
-    with lock:
-        if not os.path.exists(STATE_FILE_PATH):
-            return {
-                "session_tainted": False,
-                "nodes": [{"id": "agent_memory", "type": "memory", "label": "Agent Prompt Memory", "sensitivity": "PUBLIC"}],
-                "edges": [],
-                "lineage": {}
-            }
-        try:
-            with open(STATE_FILE_PATH, 'r') as f:
-                return json.load(f)
-        except Exception:
-            return {
-                "session_tainted": False,
-                "nodes": [{"id": "agent_memory", "type": "memory", "label": "Agent Prompt Memory", "sensitivity": "PUBLIC"}],
-                "edges": [],
-                "lineage": {}
-            }
+def load_session(session_id: str = None) -> dict:
+    """Load the shared session state dynamically via SessionStore."""
+    store = SessionStore(session_id)
+    return store.get_state()
 
-def save_session(state):
-    """Write the updated session state to the shared file."""
-    with lock:
-        try:
-            with open(STATE_FILE_PATH, 'w') as f:
-                json.dump(state, f, indent=2)
-        except Exception:
-            pass
+def save_session(state: dict, session_id: str = None):
+    """Write the updated session state to the shared file via SessionStore."""
+    store = SessionStore(session_id)
+    store._write_state(state)
