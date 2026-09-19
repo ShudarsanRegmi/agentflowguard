@@ -35,7 +35,15 @@
                 Settings
             </button>
         </nav>
-        <div class="header-controls">
+        <div class="header-controls" style="display: flex; align-items: center; gap: 0.6rem;">
+            <div id="global-workspace-wrapper" style="display: flex; align-items: center; gap: 0.4rem; background: rgba(0,0,0,0.15); padding: 0.2rem 0.5rem; border-radius: var(--border-radius-sm); border: var(--panel-border);">
+                <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase;">Workspace:</span>
+                <select id="global-workspace-select" class="form-control-small" style="font-size: 0.78rem; padding: 0.15rem 0.4rem; height: 26px; font-weight: 600; max-width: 170px;">
+                    <option value="ALL">📁 All Workspaces</option>
+                    <option value="Default Workspace">📁 Default Workspace</option>
+                </select>
+                <button id="btn-new-workspace-header" class="btn btn-secondary-small" title="Create Workspace" style="padding: 0.15rem 0.45rem; font-size: 0.75rem; height: 26px; font-weight: 600;">+ New</button>
+            </div>
             <button id="theme-toggle-btn" class="theme-toggle-btn" title="Toggle Light/Dark Mode">
                 <svg id="theme-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
@@ -108,9 +116,27 @@
                     <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem;">1. Configuration & Models</h3>
                     
                     <div class="form-group" style="margin-bottom: 1rem;">
-                        <label style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 0.4rem;">Select Models to Evaluate</label>
-                        <div id="batch-models-list" class="checkbox-group-horizontal" style="display: flex; flex-direction: column; gap: 0.4rem; max-height: 120px; overflow-y: auto; border: var(--panel-border); border-radius: var(--border-radius-sm); padding: 0.5rem; background: rgba(0,0,0,0.05);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+                            <label style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary);">Select Models to Evaluate</label>
+                            <span id="model-selected-badge" class="badge" style="background: var(--accent-primary); color: #fff; font-size: 0.72rem; padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 600;">0 Selected</span>
+                        </div>
+                        <div style="display: flex; gap: 0.3rem; margin-bottom: 0.4rem;">
+                            <input type="text" id="model-search-input" class="form-control-small" placeholder="🔍 Search models (e.g. nemotron, deepseek, llama)..." style="flex: 1;">
+                            <button type="button" id="model-select-all-btn" class="btn btn-secondary-small" style="padding: 0.2rem 0.5rem; font-size: 0.72rem; font-weight: 600;">All</button>
+                            <button type="button" id="model-deselect-all-btn" class="btn btn-secondary-small" style="padding: 0.2rem 0.5rem; font-size: 0.72rem; font-weight: 600;">None</button>
+                        </div>
+                        <div id="batch-models-list" class="checkbox-group-horizontal" style="display: flex; flex-direction: column; gap: 0.4rem; max-height: 160px; overflow-y: auto; border: var(--panel-border); border-radius: var(--border-radius-sm); padding: 0.5rem; background: rgba(0,0,0,0.05);">
                             <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 0.4rem;">Target Workspace</label>
+                        <div style="display: flex; gap: 0.4rem;">
+                            <select id="batch-workspace-select" class="form-control-small" style="flex: 1; font-weight: 600;">
+                                <option value="Default Workspace">📁 Default Workspace</option>
+                            </select>
+                            <button type="button" id="btn-create-workspace-batch" class="btn btn-secondary-small" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; font-weight: 600;">+ New</button>
                         </div>
                     </div>
 
@@ -260,6 +286,9 @@
                                     <option value="all">All Groups</option>
                                 </select>
                             </div>
+                            <select id="ledger-filter-workspace" class="form-control-small" style="width: 100%; font-weight: 600;">
+                                <option value="all">📁 All Workspaces</option>
+                            </select>
                             <select id="ledger-filter-batch" class="form-control-small" style="width: 100%;">
                                 <option value="all">All Batch Presets</option>
                             </select>
@@ -540,6 +569,32 @@
             </div>
         </section>
     </main>
+
+    <!-- MODAL: WORKSPACE MANAGEMENT -->
+    <div id="workspace-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.65); backdrop-filter: blur(4px); z-index: 9999; justify-content: center; align-items: center;">
+        <div class="glass-panel" style="background: var(--bg-primary); padding: 1.5rem; border-radius: var(--border-radius-md); max-width: 500px; width: 92%; border: var(--panel-border); box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: var(--panel-border); padding-bottom: 0.75rem;">
+                <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 0.5rem;">📁 Manage Workspaces</h3>
+                <button id="close-workspace-modal-btn" style="background: none; border: none; color: var(--text-muted); font-size: 1.4rem; cursor: pointer; line-height: 1;">&times;</button>
+            </div>
+            
+            <div style="margin-bottom: 1.25rem;">
+                <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 0.4rem; text-transform: uppercase;">Create New Workspace</label>
+                <div style="display: flex; gap: 0.4rem;">
+                    <input type="text" id="modal-ws-name-input" class="form-control-small" placeholder="Workspace Name (e.g. Deepseek-Eval)" style="flex: 1; font-weight: 600;">
+                    <button type="button" id="modal-ws-create-btn" class="btn btn-primary-small" style="font-weight: 700;">Create</button>
+                </div>
+                <input type="text" id="modal-ws-desc-input" class="form-control-small" placeholder="Description (optional)" style="width: 100%; margin-top: 0.4rem;">
+            </div>
+            
+            <div style="margin-top: 1rem;">
+                <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 0.5rem; text-transform: uppercase;">Active Workspaces</label>
+                <div id="modal-workspace-list" style="max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.4rem; padding-right: 0.2rem;">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script src="/script.js?v=9"></script>
 </body>

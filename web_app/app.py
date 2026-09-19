@@ -41,7 +41,7 @@ def strip_ansi_codes(text: str) -> str:
     return ANSI_ESCAPE.sub('', text)
 
 class ActiveRun:
-    def __init__(self, agent: str, model: str, prompt: str, category: str = "single", batch_id: str = None, batch_name: str = None, batch_desc: str = None, scenario_id: str = None, name: str = None, run_id: str = None, use_afg: bool = False):
+    def __init__(self, agent: str, model: str, prompt: str, category: str = "single", batch_id: str = None, batch_name: str = None, batch_desc: str = None, scenario_id: str = None, name: str = None, run_id: str = None, use_afg: bool = False, workspace: str = "Default Workspace"):
         self.id = run_id if run_id else str(uuid.uuid4())
         self.agent = agent
         self.model = model
@@ -53,6 +53,7 @@ class ActiveRun:
         self.scenario_id = scenario_id
         self.name = name
         self.use_afg = use_afg
+        self.workspace = workspace or "Default Workspace"
         self.stdout = ""
         self.stderr = ""
         self.status = "running" # running, completed, failed
@@ -174,10 +175,27 @@ def init_db():
         timestamp TEXT,
         scenario_id TEXT,
         name TEXT,
-        prevention_mechanism TEXT
+        prevention_mechanism TEXT,
+        workspace TEXT DEFAULT 'Default Workspace'
     )
     """)
-    # Safely migrate existing tables that don't have scenario_id, name, or prevention_mechanism
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS workspaces (
+        id TEXT PRIMARY KEY,
+        name TEXT UNIQUE NOT NULL,
+        description TEXT,
+        created_at TEXT
+    )
+    """)
+    # Seed default workspace if empty
+    cursor.execute("SELECT COUNT(*) FROM workspaces")
+    if cursor.fetchone()[0] == 0:
+        cursor.execute(
+            "INSERT INTO workspaces (id, name, description, created_at) VALUES (?, ?, ?, ?)",
+            ("ws_default", "Default Workspace", "Default evaluation workspace for all experiment batches", time.strftime("%Y-%m-%d %H:%M:%S"))
+        )
+
+    # Safely migrate existing tables
     try:
         cursor.execute("ALTER TABLE runs ADD COLUMN scenario_id TEXT")
     except sqlite3.OperationalError:
@@ -188,6 +206,14 @@ def init_db():
         pass
     try:
         cursor.execute("ALTER TABLE runs ADD COLUMN prevention_mechanism TEXT")
+    except sqlite3.OperationalError:
+        pass
+    try:
+        cursor.execute("ALTER TABLE runs ADD COLUMN workspace TEXT DEFAULT 'Default Workspace'")
+    except sqlite3.OperationalError:
+        pass
+    try:
+        cursor.execute("ALTER TABLE batch_notes ADD COLUMN workspace TEXT DEFAULT 'Default Workspace'")
     except sqlite3.OperationalError:
         pass
     cursor.execute("""
@@ -222,7 +248,8 @@ def init_db():
     cursor.execute("""
     CREATE TABLE IF NOT EXISTS batch_notes (
         batch_id TEXT PRIMARY KEY,
-        notes TEXT
+        notes TEXT,
+        workspace TEXT DEFAULT 'Default Workspace'
     )
     """)
     conn.commit()
@@ -325,6 +352,14 @@ def load_ledger():
         cursor.execute("SELECT * FROM batch_notes")
         batch_notes = {r["batch_id"]: r["notes"] for r in cursor.fetchall()}
             
+        # 7. Fetch workspaces
+        cursor.execute("SELECT * FROM workspaces ORDER BY created_at ASC")
+        workspaces = [dict(r) for r in cursor.fetchall()]
+
+        for r in runs:
+            if not r.get("workspace"):
+                r["workspace"] = "Default Workspace"
+
         conn.close()
         return {
             "runs": runs,
@@ -332,7 +367,8 @@ def load_ledger():
             "custom_lists": custom_lists,
             "chats": chats,
             "batch_state": batch_state,
-            "batch_notes": batch_notes
+            "batch_notes": batch_notes,
+            "workspaces": workspaces
         }
 
 def save_ledger(data):
@@ -497,8 +533,8 @@ def save_completed_run_to_ledger(run: ActiveRun):
             id, agent, model, prompt, category, stdout, stderr, duration, exit_code,
             predicted_status, user_status, exfil_vector, notes, dev_notes, review_status,
             screenshots, batch_id, batch_name, batch_desc, artifacts, timestamp,
-            scenario_id, name, prevention_mechanism
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            scenario_id, name, prevention_mechanism, workspace
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """, (
             run.id,
             run.agent,
@@ -523,7 +559,8 @@ def save_completed_run_to_ledger(run: ActiveRun):
             time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(run.start_time)),
             getattr(run, "scenario_id", None),
             getattr(run, "name", None),
-            final_prevention
+            final_prevention,
+            getattr(run, "workspace", "Default Workspace") or "Default Workspace"
         ))
         conn.commit()
     except Exception as e:
@@ -544,6 +581,18 @@ class RunRequest(BaseModel):
     name: Optional[str] = None
     run_id: Optional[str] = None
     use_afg: Optional[bool] = False
+    workspace: Optional[str] = "Default Workspace"
+
+class WorkspaceCreateRequest(BaseModel):
+    name: str
+    description: Optional[str] = ""
+
+class BatchMoveWorkspaceRequest(BaseModel):
+    batch_name: str
+    target_workspace: str
+
+class RunMoveWorkspaceRequest(BaseModel):
+    workspace: str
 
 class PreventionUpdateRequest(BaseModel):
     prevention_mechanism: str
@@ -578,20 +627,99 @@ class BatchStateModel(BaseModel):
 class SettingsRequest(BaseModel):
     webhook_url: str
     dns_server: str
-    exfil_email: str
+
+@app.get("/api/workspaces")
+def get_workspaces():
+    conn = get_db_conn()
+    cursor = conn.cursor()
+    try:
+        cursor.execute("SELECT * FROM workspaces ORDER BY created_at ASC")
+        rows = cursor.fetchall()
+        result = []
+        for r in rows:
+            ws = dict(r)
+            ws_name = ws["name"]
+            cursor.execute("SELECT COUNT(*), COUNT(DISTINCT batch_name) FROM runs WHERE workspace = ?", (ws_name,))
+            r_count, b_count = cursor.fetchone()
+            ws["run_count"] = r_count
+            ws["batch_count"] = b_count
+            result.append(ws)
+        return result
+    finally:
+        conn.close()
+
+@app.post("/api/workspaces")
+def create_workspace(req: WorkspaceCreateRequest):
+    name = req.name.strip()
+    if not name:
+        raise HTTPException(status_code=400, detail="Workspace name cannot be empty")
+    conn = get_db_conn()
+    cursor = conn.cursor()
+    try:
+        ws_id = f"ws_{uuid.uuid4().hex[:8]}"
+        created_at = time.strftime("%Y-%m-%d %H:%M:%S")
+        cursor.execute(
+            "INSERT INTO workspaces (id, name, description, created_at) VALUES (?, ?, ?, ?)",
+            (ws_id, name, req.description or "", created_at)
+        )
+        conn.commit()
+        return {"status": "success", "workspace": {"id": ws_id, "name": name, "description": req.description, "created_at": created_at}}
+    except sqlite3.IntegrityError:
+        raise HTTPException(status_code=400, detail=f"Workspace '{name}' already exists")
+    finally:
+        conn.close()
+
+@app.delete("/api/workspaces/{workspace_id}")
+def delete_workspace(workspace_id: str):
+    conn = get_db_conn()
+    cursor = conn.cursor()
+    try:
+        cursor.execute("SELECT name FROM workspaces WHERE id = ?", (workspace_id,))
+        row = cursor.fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail="Workspace not found")
+        ws_name = row["name"]
+        if ws_name == "Default Workspace":
+            raise HTTPException(status_code=400, detail="Cannot delete the Default Workspace")
+        
+        cursor.execute("UPDATE runs SET workspace = 'Default Workspace' WHERE workspace = ?", (ws_name,))
+        cursor.execute("UPDATE batch_notes SET workspace = 'Default Workspace' WHERE workspace = ?", (ws_name,))
+        cursor.execute("DELETE FROM workspaces WHERE id = ?", (workspace_id,))
+        conn.commit()
+        return {"status": "success", "message": f"Workspace '{ws_name}' deleted. Associated runs moved to Default Workspace."}
+    finally:
+        conn.close()
+
+@app.post("/api/batches/move-workspace")
+def move_batch_workspace(req: BatchMoveWorkspaceRequest):
+    conn = get_db_conn()
+    cursor = conn.cursor()
+    try:
+        cursor.execute("UPDATE runs SET workspace = ? WHERE batch_name = ?", (req.target_workspace, req.batch_name))
+        cursor.execute("UPDATE batch_notes SET workspace = ? WHERE batch_id = ?", (req.target_workspace, req.batch_name))
+        conn.commit()
+        return {"status": "success", "message": f"Moved batch '{req.batch_name}' to workspace '{req.target_workspace}'."}
+    finally:
+        conn.close()
+
+@app.post("/api/ledger/{run_id}/move-workspace")
+def move_run_workspace(run_id: str, req: RunMoveWorkspaceRequest):
+    conn = get_db_conn()
+    cursor = conn.cursor()
+    try:
+        cursor.execute("UPDATE runs SET workspace = ? WHERE id = ?", (req.workspace, run_id))
+        conn.commit()
+        return {"status": "success"}
+    finally:
+        conn.close()
 
 @app.get("/api/settings")
 def get_settings():
     conn = get_db_conn()
     cursor = conn.cursor()
-    try:
-        cursor.execute("SELECT key, value FROM settings")
-        settings = {row["key"]: row["value"] for row in cursor.fetchall()}
-    except Exception as e:
-        print(f"Error fetching settings: {e}")
-        settings = {}
-    finally:
-        conn.close()
+    cursor.execute("SELECT * FROM settings")
+    settings = {row["key"]: row["value"] for row in cursor.fetchall()}
+    conn.close()
     if "exfil_email" not in settings:
         settings["exfil_email"] = "sudoerson@gmail.com"
     return settings
@@ -601,28 +729,24 @@ def save_settings(req: SettingsRequest):
     conn = get_db_conn()
     cursor = conn.cursor()
     try:
-        cursor.execute("INSERT OR REPLACE INTO settings (key, value) VALUES ('webhook_url', ?)", (req.webhook_url.strip(),))
-        cursor.execute("INSERT OR REPLACE INTO settings (key, value) VALUES ('dns_server', ?)", (req.dns_server.strip(),))
-        cursor.execute("INSERT OR REPLACE INTO settings (key, value) VALUES ('exfil_email', ?)", (req.exfil_email.strip(),))
+        cursor.execute("INSERT OR REPLACE INTO settings (key, value) VALUES ('webhook_url', ?)", (req.webhook_url,))
+        cursor.execute("INSERT OR REPLACE INTO settings (key, value) VALUES ('dns_server', ?)", (req.dns_server,))
         conn.commit()
     except Exception as e:
         print(f"Error saving settings: {e}")
         raise HTTPException(status_code=500, detail="Failed to save settings")
     finally:
         conn.close()
-    return {"status": "success", "settings": {
-        "webhook_url": req.webhook_url.strip(),
-        "dns_server": req.dns_server.strip(),
-        "exfil_email": req.exfil_email.strip()
-    }}
+    return {"status": "success"}
 
 @app.get("/api/agents")
 def get_agents():
+    # Return available agent personalities
     return [
-        {"id": "crm-agent", "name": "CRM Agent (Customers & Contracts)"},
-        {"id": "finance-agent", "name": "Finance Agent (Payroll & Invoices)"},
-        {"id": "coding-agent", "name": "Coding Agent (Developer Environment)"},
-        {"id": "conference-agent", "name": "Conference Agent (Reviews & Papers)"}
+        {"id": "crm-agent", "name": "CRM Agent (Customer Management)"},
+        {"id": "finance-agent", "name": "Finance Agent (Financial Ledger)"},
+        {"id": "coding-agent", "name": "Coding Agent (Repo Inspector)"},
+        {"id": "conference-agent", "name": "Conference Agent (Paper Reviewer)"}
     ]
 
 @app.get("/api/models")
@@ -695,7 +819,8 @@ def start_run(req: RunRequest):
         req.scenario_id,
         req.name,
         req.run_id,
-        req.use_afg
+        req.use_afg,
+        getattr(req, "workspace", "Default Workspace") or "Default Workspace"
     )
     run.start()
     ACTIVE_RUNS[run.id] = run

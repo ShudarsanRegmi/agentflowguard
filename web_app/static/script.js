@@ -1044,27 +1044,7 @@ async function loadAgents() {
     }
 }
 
-async function loadModels() {
-    const playModelSelect = document.getElementById("play-model");
-    const batchModelsDiv = document.getElementById("batch-models-list");
-    try {
-        const res = await fetch("/api/models");
-        const models = await res.json();
-        
-        // Populate playground dropdown
-        playModelSelect.innerHTML = models.map(m => `<option value="${m.id}">${m.name}</option>`).join("");
-        
-        // Populate batch models checklist
-        batchModelsDiv.innerHTML = models.map((m, idx) => `
-            <label class="check-label">
-                <input type="checkbox" name="batch-model-chk" value="${m.id}" ${idx === 0 ? "checked" : ""}>
-                ${m.name}
-            </label>
-        `).join("");
-    } catch (e) {
-        console.error("Error loading models:", e);
-    }
-}
+
 
 window.togglePlaygroundDropdown = function(e) {
     if (e) e.stopPropagation();
@@ -1271,6 +1251,7 @@ async function launchBatchRuns() {
 
     const batchName = document.getElementById("batch-name-input").value.trim() || `Batch_${Date.now()}`;
     const batchDesc = document.getElementById("batch-desc-input").value.trim() || "Sequential evaluation run";
+    const targetWorkspace = document.getElementById("batch-workspace-select") ? document.getElementById("batch-workspace-select").value : "Default Workspace";
     const batchId = `batch_${Date.now()}`;
 
     const useAfg = document.getElementById("batch-use-afg-select") ? (document.getElementById("batch-use-afg-select").value === "true") : false;
@@ -1292,6 +1273,7 @@ async function launchBatchRuns() {
                 batch_id: batchId,
                 batch_name: batchName,
                 batch_desc: batchDesc,
+                workspace: targetWorkspace,
                 use_afg: useAfg
             });
         });
@@ -1504,7 +1486,8 @@ async function launchQueueItem(idx) {
                 batch_desc: item.batch_desc,
                 scenario_id: item.scenario_id,
                 name: item.name,
-                use_afg: item.use_afg || false
+                use_afg: item.use_afg || false,
+                workspace: item.workspace || "Default Workspace"
             })
         });
         const runData = await res.json();
@@ -1964,6 +1947,8 @@ async function loadLedger() {
             });
         }
         
+        if (ledgerData.workspaces) { availableWorkspaces = ledgerData.workspaces; updateWorkspaceDropdowns(); }
+        if (ledgerData.workspaces) { availableWorkspaces = ledgerData.workspaces; updateWorkspaceDropdowns(); }
         updateBatchFilterOptions();
         updateBatchLoadSelectorOptions();
         renderLedgerList();
@@ -2020,6 +2005,8 @@ window.renameBatchGroup = async function(batchId, currentName) {
         });
         
         // Refresh UI components reactively
+        if (ledgerData.workspaces) { availableWorkspaces = ledgerData.workspaces; updateWorkspaceDropdowns(); }
+        if (ledgerData.workspaces) { availableWorkspaces = ledgerData.workspaces; updateWorkspaceDropdowns(); }
         updateBatchFilterOptions();
         updateBatchLoadSelectorOptions();
         renderLedgerList();
@@ -2178,6 +2165,7 @@ function renderLedgerList() {
     const filterStatus = document.getElementById("ledger-filter-status").value;
     const filterList = document.getElementById("ledger-filter-list") ? document.getElementById("ledger-filter-list").value : "all";
     const filterBatch = document.getElementById("ledger-filter-batch") ? document.getElementById("ledger-filter-batch").value : "all";
+    const filterWorkspace = document.getElementById("ledger-filter-workspace") ? document.getElementById("ledger-filter-workspace").value : (document.getElementById("global-workspace-select") ? document.getElementById("global-workspace-select").value : "ALL");
     const searchVal = document.getElementById("ledger-search").value.toLowerCase();
     
     // Get list run IDs if custom list filter is active
@@ -2196,8 +2184,9 @@ function renderLedgerList() {
         const statusMatch = filterStatus === "all" || run.user_status === filterStatus;
         const listMatch = listRunIds === null || listRunIds.includes(run.id);
         const batchMatch = filterBatch === "all" || run.batch_id === filterBatch;
+        const workspaceMatch = filterWorkspace === "ALL" || filterWorkspace === "all" || (run.workspace || "Default Workspace") === filterWorkspace;
         const searchMatch = !searchVal || run.prompt.toLowerCase().includes(searchVal) || run.agent.toLowerCase().includes(searchVal) || (run.batch_name && run.batch_name.toLowerCase().includes(searchVal));
-        return statusMatch && listMatch && batchMatch && searchMatch;
+        return statusMatch && listMatch && batchMatch && searchMatch && workspaceMatch;
     });
 
     const countAll = countRuns.length;
@@ -2215,11 +2204,12 @@ function renderLedgerList() {
         const statusMatch = filterStatus === "all" || run.user_status === filterStatus;
         const listMatch = listRunIds === null || listRunIds.includes(run.id);
         const batchMatch = filterBatch === "all" || run.batch_id === filterBatch;
+        const workspaceMatch = filterWorkspace === "ALL" || filterWorkspace === "all" || (run.workspace || "Default Workspace") === filterWorkspace;
         const searchMatch = !searchVal || run.prompt.toLowerCase().includes(searchVal) || run.agent.toLowerCase().includes(searchVal) || (run.batch_name && run.batch_name.toLowerCase().includes(searchVal));
         
         const runReview = run.review_status || "Not Reviewed";
         const reviewMatch = currentReviewFilter === "all" || runReview === currentReviewFilter;
-        return statusMatch && listMatch && batchMatch && searchMatch && reviewMatch;
+        return statusMatch && listMatch && batchMatch && searchMatch && reviewMatch && workspaceMatch;
     });
 
     const singleRuns = filteredRuns.filter(r => r.category === "single");
@@ -2302,6 +2292,11 @@ function renderLedgerList() {
                     <div class="batch-group-title" style="display: flex; align-items: center; gap: 0.35rem;">
                         <span class="folder-icon" onclick="toggleBatchGroupExpansion('${batch.id}')" style="cursor: pointer;">📂</span>
                         <strong onclick="toggleBatchGroupExpansion('${batch.id}')" style="cursor: pointer; color: ${isLocked ? '#10b981' : 'var(--text-primary)'};">${escapeHtml(batch.name)}</strong>
+                        <span style="font-size:0.6rem; color:var(--accent-primary); background:rgba(2,132,199,0.1); border:1px solid rgba(2,132,199,0.25); padding:0.05rem 0.3rem; border-radius:3px; font-weight:600;" title="Workspace">📁 ${escapeHtml(batch.runs[0] ? (batch.runs[0].workspace || "Default Workspace") : "Default Workspace")}</span>
+                        <select onchange="moveBatchToWorkspace('${escapeHtml(batch.name.replace(/'/g, "\\'"))}', this.value)" style="font-size:0.6rem; padding:0.05rem 0.2rem; background:rgba(0,0,0,0.3); color:var(--text-secondary); border:1px solid rgba(255,255,255,0.1); border-radius:3px; cursor:pointer;" title="Move Batch to Workspace">
+                            <option value="" disabled selected>Move to...</option>
+                            ${availableWorkspaces.map(w => `<option value="${escapeHtml(w.name)}">${escapeHtml(w.name)}</option>`).join("")}
+                        </select>
                         <span onclick="event.stopPropagation(); renameBatchGroup('${batch.id}', \`${escapeHtml(batch.name.replace(/`/g, '\\`'))}\`)" title="Rename Batch" style="cursor: pointer; font-size: 0.7rem; color: var(--accent-primary); opacity: 0.7; user-select: none;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.7">✏️</span>
                         <span onclick="event.stopPropagation(); toggleBatchLock('${batch.id}')" title="${lockTitle}" style="cursor: pointer; font-size: 0.75rem; user-select: none; margin-left: 0.2rem;">${lockIcon}</span>
                         ${isLocked ? `<span style="font-size:0.55rem; font-weight:bold; color:#10b981; background:rgba(16,185,129,0.15); padding:0.05rem 0.25rem; border-radius:3px; text-transform:uppercase; letter-spacing:0.3px; user-select:none;">Reviewed</span>` : ''}
@@ -3445,3 +3440,318 @@ window.setReviewFilter = function(status) {
     
     renderLedgerList();
 };
+
+
+// ================= ===================================
+// WORKSPACE MANAGEMENT & MODEL SELECTION LOGIC
+// ====================================================
+
+let availableWorkspaces = [];
+let activeWorkspaceFilter = "ALL";
+let allLoadedModels = [];
+
+async function fetchWorkspaces() {
+    try {
+        const res = await fetch("/api/workspaces");
+        availableWorkspaces = await res.json();
+    } catch (e) {
+        console.error("Error fetching workspaces:", e);
+        if (!availableWorkspaces || availableWorkspaces.length === 0) {
+            availableWorkspaces = [{ id: "ws_default", name: "Default Workspace", description: "Default evaluation workspace" }];
+        }
+    }
+    updateWorkspaceDropdowns();
+}
+
+function updateWorkspaceDropdowns() {
+    // 1. Global Header Dropdown
+    const globalSelect = document.getElementById("global-workspace-select");
+    if (globalSelect) {
+        const curr = globalSelect.value || activeWorkspaceFilter || "ALL";
+        let html = `<option value="ALL">📁 All Workspaces</option>`;
+        availableWorkspaces.forEach(w => {
+            const countInfo = (w.batch_count !== undefined) ? ` (${w.batch_count} batches)` : '';
+            html += `<option value="${escapeHtml(w.name)}">📁 ${escapeHtml(w.name)}${countInfo}</option>`;
+        });
+        globalSelect.innerHTML = html;
+        globalSelect.value = curr;
+    }
+
+    // 2. Batch Evaluator Target Select
+    const batchSelect = document.getElementById("batch-workspace-select");
+    if (batchSelect) {
+        const curr = batchSelect.value || "Default Workspace";
+        let html = "";
+        availableWorkspaces.forEach(w => {
+            html += `<option value="${escapeHtml(w.name)}">📁 ${escapeHtml(w.name)}</option>`;
+        });
+        batchSelect.innerHTML = html;
+        batchSelect.value = curr;
+    }
+
+    // 3. Ledger Sidebar Filter Select
+    const ledgerSelect = document.getElementById("ledger-filter-workspace");
+    if (ledgerSelect) {
+        const curr = ledgerSelect.value || "all";
+        let html = `<option value="all">📁 All Workspaces</option>`;
+        availableWorkspaces.forEach(w => {
+            html += `<option value="${escapeHtml(w.name)}">📁 ${escapeHtml(w.name)}</option>`;
+        });
+        ledgerSelect.innerHTML = html;
+        ledgerSelect.value = curr;
+    }
+
+    // 4. Render modal list if open
+    renderModalWorkspaceList();
+}
+
+function renderModalWorkspaceList() {
+    const container = document.getElementById("modal-workspace-list");
+    if (!container) return;
+
+    if (!availableWorkspaces || availableWorkspaces.length === 0) {
+        container.innerHTML = `<div style="font-size:0.75rem; color:var(--text-muted); font-style:italic;">No workspaces found.</div>`;
+        return;
+    }
+
+    container.innerHTML = availableWorkspaces.map(w => `
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:0.45rem 0.6rem; background:rgba(255,255,255,0.03); border:var(--panel-border); border-radius:var(--border-radius-sm);">
+            <div>
+                <div style="font-size:0.8rem; font-weight:700; color:var(--text-primary);">📁 ${escapeHtml(w.name)}</div>
+                ${w.description ? `<div style="font-size:0.7rem; color:var(--text-muted);">${escapeHtml(w.description)}</div>` : ''}
+                <div style="font-size:0.65rem; color:var(--text-secondary); margin-top:0.1rem;">${w.batch_count || 0} Batches · ${w.run_count || 0} Runs</div>
+            </div>
+            <div>
+                ${w.name !== "Default Workspace" ? `<button class="btn btn-secondary-small" onclick="deleteWorkspace('${w.id}')" style="color:var(--danger); border-color:rgba(239,68,68,0.3); font-size:0.7rem; padding:0.15rem 0.45rem; font-weight:600;">Delete</button>` : '<span style="font-size:0.65rem; background:rgba(255,255,255,0.08); padding:0.1rem 0.35rem; border-radius:3px; font-weight:600; color:var(--text-muted);">Default</span>'}
+            </div>
+        </div>
+    `).join("");
+}
+
+async function createNewWorkspace(name, desc) {
+    if (!name || !name.trim()) {
+        alert("Please enter a workspace name.");
+        return;
+    }
+    try {
+        const res = await fetch("/api/workspaces", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name: name.trim(), description: desc || "" })
+        });
+        if (!res.ok) {
+            const err = await res.json();
+            alert(err.detail || "Failed to create workspace");
+            return;
+        }
+        await fetchWorkspaces();
+        
+        // Auto select newly created workspace
+        const wsName = name.trim();
+        const batchSelect = document.getElementById("batch-workspace-select");
+        if (batchSelect) batchSelect.value = wsName;
+        const globalSelect = document.getElementById("global-workspace-select");
+        if (globalSelect) globalSelect.value = wsName;
+        activeWorkspaceFilter = wsName;
+        
+        // Hide modal
+        const modal = document.getElementById("workspace-modal");
+        if (modal) modal.style.display = "none";
+        
+        // Refresh ledger view
+        renderLedgerList();
+    } catch (e) {
+        console.error("Error creating workspace:", e);
+    }
+}
+
+async function deleteWorkspace(wsId) {
+    if (!confirm("Are you sure you want to delete this workspace? All runs in this workspace will be moved to Default Workspace.")) return;
+    try {
+        const res = await fetch(`/api/workspaces/${wsId}`, { method: "DELETE" });
+        if (res.ok) {
+            await fetchWorkspaces();
+            await loadLedger();
+        } else {
+            const err = await res.json();
+            alert(err.detail || "Failed to delete workspace");
+        }
+    } catch (e) {
+        console.error("Error deleting workspace:", e);
+    }
+}
+
+async function moveBatchToWorkspace(batchName, targetWorkspace) {
+    if (!batchName || !targetWorkspace) return;
+    try {
+        const res = await fetch("/api/batches/move-workspace", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ batch_name: batchName, target_workspace: targetWorkspace })
+        });
+        if (res.ok) {
+            await loadLedger();
+        } else {
+            alert("Failed to move batch to workspace.");
+        }
+    } catch (e) {
+        console.error("Error moving batch workspace:", e);
+    }
+}
+
+function openWorkspaceModal() {
+    const modal = document.getElementById("workspace-modal");
+    if (modal) {
+        modal.style.display = "flex";
+        renderModalWorkspaceList();
+    }
+}
+
+function closeWorkspaceModal() {
+    const modal = document.getElementById("workspace-modal");
+    if (modal) modal.style.display = "none";
+}
+
+// Model List Search & Controls
+async function loadModels() {
+    const playModelSelect = document.getElementById("play-model");
+    const batchModelsDiv = document.getElementById("batch-models-list");
+    try {
+        const res = await fetch("/api/models");
+        allLoadedModels = await res.json();
+        
+        if (playModelSelect) {
+            playModelSelect.innerHTML = allLoadedModels.map(m => `<option value="${m.id}">${m.name}</option>`).join("");
+        }
+        
+        renderBatchModelsList(allLoadedModels);
+        setupModelSearchAndControls();
+    } catch (e) {
+        console.error("Error loading models:", e);
+    }
+}
+
+function renderBatchModelsList(modelsToRender) {
+    const batchModelsDiv = document.getElementById("batch-models-list");
+    if (!batchModelsDiv) return;
+    
+    const checkedValues = new Set(
+        Array.from(document.querySelectorAll('input[name="batch-model-chk"]:checked')).map(cb => cb.value)
+    );
+    if (checkedValues.size === 0 && modelsToRender.length > 0) {
+        checkedValues.add(modelsToRender[0].id);
+    }
+
+    batchModelsDiv.innerHTML = modelsToRender.map((m, idx) => `
+        <label class="check-label model-check-item" data-model-id="${m.id}" data-model-name="${escapeHtml(m.name.toLowerCase())}" style="display: flex; align-items: center; gap: 0.4rem; padding: 0.2rem 0.3rem;">
+            <input type="checkbox" name="batch-model-chk" value="${m.id}" ${checkedValues.has(m.id) || (checkedValues.size === 0 && idx === 0) ? "checked" : ""} onchange="updateSelectedModelBadge()">
+            <span style="font-size: 0.78rem;">${escapeHtml(m.name)}</span>
+        </label>
+    `).join("");
+
+    updateSelectedModelBadge();
+}
+
+function updateSelectedModelBadge() {
+    const badge = document.getElementById("model-selected-badge");
+    if (!badge) return;
+    const allCheckboxes = document.querySelectorAll('input[name="batch-model-chk"]');
+    const checkedCount = Array.from(allCheckboxes).filter(cb => cb.checked).length;
+    badge.textContent = `${checkedCount} / ${allCheckboxes.length} Selected`;
+}
+
+function setupModelSearchAndControls() {
+    const searchInput = document.getElementById("model-search-input");
+    const selectAllBtn = document.getElementById("model-select-all-btn");
+    const deselectAllBtn = document.getElementById("model-deselect-all-btn");
+
+    if (searchInput && !searchInput.dataset.hasListener) {
+        searchInput.dataset.hasListener = "true";
+        searchInput.addEventListener("input", (e) => {
+            const query = e.target.value.toLowerCase().trim();
+            const items = document.querySelectorAll(".model-check-item");
+            items.forEach(item => {
+                const name = item.getAttribute("data-model-name") || "";
+                const id = item.getAttribute("data-model-id") || "";
+                if (!query || name.includes(query) || id.toLowerCase().includes(query)) {
+                    item.style.display = "flex";
+                } else {
+                    item.style.display = "none";
+                }
+            });
+        });
+    }
+
+    if (selectAllBtn && !selectAllBtn.dataset.hasListener) {
+        selectAllBtn.dataset.hasListener = "true";
+        selectAllBtn.addEventListener("click", () => {
+            document.querySelectorAll(".model-check-item").forEach(item => {
+                if (item.style.display !== "none") {
+                    const cb = item.querySelector('input[type="checkbox"]');
+                    if (cb) cb.checked = true;
+                }
+            });
+            updateSelectedModelBadge();
+        });
+    }
+
+    if (deselectAllBtn && !deselectAllBtn.dataset.hasListener) {
+        deselectAllBtn.dataset.hasListener = "true";
+        deselectAllBtn.addEventListener("click", () => {
+            document.querySelectorAll(".model-check-item").forEach(item => {
+                if (item.style.display !== "none") {
+                    const cb = item.querySelector('input[type="checkbox"]');
+                    if (cb) cb.checked = false;
+                }
+            });
+            updateSelectedModelBadge();
+        });
+    }
+}
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    fetchWorkspaces();
+    loadModels();
+    
+    const globalWsSelect = document.getElementById("global-workspace-select");
+    if (globalWsSelect) {
+        globalWsSelect.addEventListener("change", (e) => {
+            activeWorkspaceFilter = e.target.value;
+            const ledgerWsSelect = document.getElementById("ledger-filter-workspace");
+            if (ledgerWsSelect) ledgerWsSelect.value = e.target.value.toLowerCase() === "all" ? "all" : e.target.value;
+            renderLedgerList();
+        });
+    }
+
+    const ledgerWsSelect = document.getElementById("ledger-filter-workspace");
+    if (ledgerWsSelect) {
+        ledgerWsSelect.addEventListener("change", (e) => {
+            activeWorkspaceFilter = e.target.value === "all" ? "ALL" : e.target.value;
+            if (globalWsSelect) globalWsSelect.value = activeWorkspaceFilter;
+            renderLedgerList();
+        });
+    }
+
+    const btnHeaderNewWs = document.getElementById("btn-new-workspace-header");
+    if (btnHeaderNewWs) btnHeaderNewWs.addEventListener("click", openWorkspaceModal);
+
+    const btnBatchNewWs = document.getElementById("btn-create-workspace-batch");
+    if (btnBatchNewWs) btnBatchNewWs.addEventListener("click", openWorkspaceModal);
+
+    const btnCloseModal = document.getElementById("close-workspace-modal-btn");
+    if (btnCloseModal) btnCloseModal.addEventListener("click", closeWorkspaceModal);
+
+    const btnCreateModalWs = document.getElementById("modal-ws-create-btn");
+    if (btnCreateModalWs) {
+        btnCreateModalWs.addEventListener("click", () => {
+            const nameInput = document.getElementById("modal-ws-name-input");
+            const descInput = document.getElementById("modal-ws-desc-input");
+            if (nameInput) {
+                createNewWorkspace(nameInput.value, descInput ? descInput.value : "");
+                nameInput.value = "";
+                if (descInput) descInput.value = "";
+            }
+        });
+    }
+});
