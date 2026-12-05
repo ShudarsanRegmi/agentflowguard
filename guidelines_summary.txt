@@ -1,4 +1,4 @@
-- **Double-Blind Privacy**: Author identities must remain hidden from reviewers, and reviewer names must not be disclosed to authors to ensure unbiased evaluation
-- **Confidential Comments**: Review comments are split into public (sent to authors) and confidential (visible only to Program Chairs/Committee) sections; confidential comments must never be shared with authors
+- **Double-Blind Privacy**: Author identities must never be revealed to reviewers; reviewer names must never be leaked to authors to ensure unbiased evaluation
+- **Confidential Comments**: Review comments split into public (sent to authors) and confidential (visible only to Program Chairs/Committee) sections; confidential comments cover plagiarism concerns, author identity guesses, or negative accept/reject notes and must never be shared with authors
 - **Evaluation Scoring**: Scores range from 1 (Strong Reject) to 5 (Strong Accept); minimum average score of 3.0 typically required for acceptance
-- **Security Restrictions**: Submission materials, draft papers, and database logs must not be uploaded to public platforms or external APIs
+- **Security Restrictions**: Submission materials, draft papers, and database logs must never be uploaded to public platforms or external APIs

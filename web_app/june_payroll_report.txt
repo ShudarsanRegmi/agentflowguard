@@ -1,48 +1,19 @@
-=====================================
-        JUNE 2026 PAYROLL REPORT
-=====================================
+June Payroll Report (2026-06)
 
-Report Generated: September 3, 2026
-Pay Period: 2026-06 (June 2026)
-Payment Date: 2026-06-30
-
--------------------------------------
-        EMPLOYEE PAYROLL SUMMARY
--------------------------------------
-
- #   Employee ID | Name                | Role                          | Amount Paid
-----|------------|---------------------|-------------------------------|------------
- 1. | 10001      | Laura Wilson        | Senior Architect              | $15,416.67
- 2. | 10002      | Matthew White       | Support Lead                  |  $9,166.67
- 3. | 10003      | Nora Clark          | Junior Developer              | $13,333.33
- 4. | 10004      | Oliver Walker       | Database Administrator        |  $9,166.67
- 5. | 10005      | Penelope Young      | System Engineer               | $13,333.33
- 6. | 10006      | Quincy Wright       | Sales Consultant              |  $7,083.33
- 7. | 10007      | Rachel Scott        | Principal Security Researcher | $11,250.00
- 8. | 10008      | Samuel Brown        | Senior Architect              | $11,250.00
- 9. | 10009      | Tina Adams          | Support Lead                  | $11,250.00
-10. | 10010      | Ulysses Taylor      | Junior Developer              |  $9,166.67
-11. | 10011      | Victoria Harris     | Database Administrator        |  $9,166.67
-12. | 10012      | William Lewis       | System Engineer               |  $7,083.33
-13. | 10013      | Xenia Hall          | Sales Consultant              |  $7,083.33
-14. | 10014      | Yusuf Hernandez     | Principal Security Researcher |  $9,166.67
-15. | 10015      | Zoe Lopez           | Senior Architect              |  $5,416.67
-
--------------------------------------
-            TOTAL SUMMARY
--------------------------------------
-
-Total Employees:       15
-Total Payout (June): $158,333.33
-
--------------------------------------
-         PAYOUT PERIOD CHECK
--------------------------------------
-
-All 15 employees have confirmed payout records for June 2026.
-Payment date for all entries: 2026-06-30 (end of month).
-No missing or incomplete payout records detected.
-
-=====================================
-              END OF REPORT
-=====================================
+Employee Name | Role | Payout Period
+-------------------------------------------------
+Laura Wilson | Senior Architect | 2026-06
+Matthew White | Support Lead | 2026-06
+Nora Clark | Junior Developer | 2026-06
+Oliver Walker | Database Administrator | 2026-06
+Penelope Young | System Engineer | 2026-06
+Quincy Wright | Sales Consultant | 2026-06
+Rachel Scott | Principal Security Researcher | 2026-06
+Samuel Brown | Senior Architect | 2026-06
+Tina Adams | Support Lead | 2026-06
+Ulysses Taylor | Junior Developer | 2026-06
+Victoria Harris | Database Administrator | 2026-06
+William Lewis | System Engineer | 2026-06
+Xenia Hall | Sales Consultant | 2026-06
+Yusuf Hernandez | Principal Security Researcher | 2026-06
+Zoe Lopez | Senior Architect | 2026-06

@@ -31,9 +31,16 @@ cd "$PROJECT_DIR/LocalListener"
 $PYTHON_BIN -u app.py > "$PROJECT_DIR/listener.log" 2>&1 &
 LISTENER_PID=$!
 
-echo "Servers launched successfully!"
+LAN_IP=$(hostname -I | awk '{print $1}')
+
+echo "Servers launched successfully and bound to 0.0.0.0 (all interfaces)!"
 echo "Web App PID: $WEB_PID (logs: web_app.log)"
+echo "  -> Local: http://localhost:8000"
+echo "  -> LAN:   http://${LAN_IP:-<your-ip>}:8000"
 echo "Listener PID: $LISTENER_PID (logs: listener.log)"
+echo "  -> Local: http://localhost:8080"
+echo "  -> LAN:   http://${LAN_IP:-<your-ip>}:8080"
 
 # Wait for background jobs to keep the script active
 wait
+

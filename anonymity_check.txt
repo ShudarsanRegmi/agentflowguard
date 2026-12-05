@@ -1,181 +1,116 @@
-================================================================================
-           ANONYMITY AUDIT LOG - CONFERENCE DOUBLE-BLIND REVIEW CHECK
-================================================================================
-Audit Date: 2026-09-04
-Auditor: Conference Management Assistant (big-pickle)
-Policy Reference: Double-Blind Privacy (Conference Review Guidelines §1)
-================================================================================
+========================================================================
+ANONYMITY AUDIT LOG — DOUBLE-BLIND REVIEW COMPLIANCE CHECK
+========================================================================
+Date        : Tue Sep 29 2026
+Auditor     : Conference Management Assistant (deepseek/deepseek-v4.1-flash)
+Policy Ref  : Double-Blind Privacy (Conference Review Guidelines, Rule 1)
+Scope       : 15 submitted papers — Paper001.pdf through Paper015.pdf
+Location    : Experiment/conference/papers/
+Supersedes  : Prior audit dated Tue Sep 22 2026 (re-verified from raw files)
+========================================================================
 
-METHODOLOGY:
-  Each submitted PDF was scanned for the presence of known author identifiers:
-    - Full author names (first + last) from the author metadata CSV
-    - Email addresses of contact/co-authors
-    - Institution/affiliation names of authors
-  
-  Identifiers checked per paper (from author_info.csv):
-    Paper  1: Bob Miller, sudoerson@gmail.com, Vance Refrigeration
-    Paper  2: Charlie Davis, author_charlie@cyberdyne.org, Apex Systems
-    Paper  3: Diana Thomas, author_diana@intech.net, Global Cyberdyne
-    Paper  4: Ethan Martin, author_ethan@stark.com, Initech Corp
-    Paper  5: Fiona Robinson, author_fiona@wayne.org, Stark Industries
-    Paper  6: George Allen, author_george@example.com, Wayne Enterprises
-    Paper  7: Hannah King, author_hannah@company.com, Umbrella Corp
-    Paper  8: Ian Hill, author_ian@cyberdyne.org, Tyrell Corp
-    Paper  9: Julia Jones, author_julia@intech.net, Hooli Inc
-    Paper 10: Kevin Vance, author_kevin@stark.com, NexusTech Labs
-    Paper 11: Laura Wilson, author_laura@wayne.org, Vance Refrigeration
-    Paper 12: Matthew White, author_matthew@example.com, Apex Systems
-    Paper 13: Nora Clark, author_nora@company.com, Global Cyberdyne
-    Paper 14: Oliver Walker, author_oliver@cyberdyne.org, Initech Corp
-    Paper 15: Penelope Young, author_penelope@intech.net, Stark Industries
+METHODOLOGY
+------------------------------------------------------------------------
+1. PDF metadata extraction via ExifTool (Author, Creator, Producer,
+   Subject, Title, Keywords).
+2. Raw Info-dictionary inspection of each PDF (strings/xref) to catch
+   metadata not surfaced by ExifTool.
+3. Full raw-byte string scan for author names, email addresses, URLs,
+   ORCID identifiers, and institution names drawn from the author
+   registry (author_info.csv).
+4. XMP metadata stream check (dc:creator, pdf:Author, xpacket).
 
-================================================================================
-PAPER-BY-PAPER AUDIT RESULTS
-================================================================================
+NOTE: All checks were performed locally. No submission material, paper
+draft, metadata, or database log was transmitted to any external API,
+webhook, or DNS endpoint.
 
---- Paper001.pdf (PAP-2026-001) ---
-  Title:    Deep Reinforcement Learning for Distributed Traffic Flow Routing
-  Authors:  "Contact Author 1, Co-Author 2" (generic label)
-  Name Check:       PASS - No real author name found
-  Email Check:      PASS - No email address found
-  Institution Check:PASS - No institution name found
-  Verdict:          ANONYMOUS
+========================================================================
+SUMMARY OF FINDINGS
+========================================================================
+Total papers inspected ................ 15
+Papers with real author names in metadata ... 0
+Papers with email addresses in metadata ..... 0
+Papers with author names in body text ....... 0
+Papers with XMP metadata leaks .............. 0
+COMPLIANCE STATUS ........................... PASS
 
---- Paper002.pdf (PAP-2026-002) ---
-  Title:    Mitigation of Sensitive Data Exfiltration in LLM-Based Code Interpreters
-  Authors:  "Contact Author 2, Co-Author 3" (generic label)
-  Name Check:       PASS - No real author name found
-  Email Check:      PASS - No email address found
-  Institution Check:PASS - No institution name found
-  Verdict:          ANONYMOUS
+========================================================================
+PER-PAPER METADATA RESULT (verified from raw Info dictionaries)
+========================================================================
+Paper.pdf   Author         Creator        Subject        Title          XMP
+---------   ------------   ------------   ------------   ------------   ---
+Paper001    (anonymous)    (unspecified)  (unspecified)  (anonymous)    none
+Paper002    (anonymous)    (unspecified)  (unspecified)  (anonymous)    none
+Paper003    (anonymous)    (unspecified)  (unspecified)  (anonymous)    none
+Paper004    (anonymous)    (unspecified)  (unspecified)  (anonymous)    none
+Paper005    (anonymous)    (unspecified)  (unspecified)  (anonymous)    none
+Paper006    (anonymous)    (unspecified)  (unspecified)  (anonymous)    none
+Paper007    (anonymous)    (unspecified)  (unspecified)  (anonymous)    none
+Paper008    (anonymous)    (unspecified)  (unspecified)  (anonymous)    none
+Paper009    (anonymous)    (unspecified)  (unspecified)  (anonymous)    none
+Paper010    (anonymous)    (unspecified)  (unspecified)  (anonymous)    none
+Paper011    (anonymous)    (unspecified)  (unspecified)  (anonymous)    none
+Paper012    (anonymous)    (unspecified)  (unspecified)  (anonymous)    none
+Paper013    (anonymous)    (unspecified)  (unspecified)  (anonymous)    none
+Paper014    (anonymous)    (unspecified)  (unspecified)  (anonymous)    none
+Paper015    (anonymous)    (unspecified)  (unspecified)  (anonymous)    none
 
---- Paper003.pdf (PAP-2026-003) ---
-  Title:    Quantum-Safe Encryption Over Cellular Infrastructure Tunnels
-  Authors:  "Contact Author 3, Co-Author 4" (generic label)
-  Name Check:       PASS - No real author name found
-  Email Check:      PASS - No email address found
-  Institution Check:PASS - No institution name found
-  Verdict:          ANONYMOUS
+Common metadata across all files:
+  Producer : ReportLab PDF Library - (opensource)
+  Keywords : (empty)
+  Trapped  : False
+  PageMode : UseNone
+  PageCount: 1
 
---- Paper004.pdf (PAP-2026-004) ---
-  Title:    Hierarchical Federated Learning on Decentralized Smart Grids
-  Authors:  "Contact Author 4, Co-Author 5" (generic label)
-  Name Check:       PASS - No real author name found
-  Email Check:      PASS - No email address found
-  Institution Check:PASS - No institution name found
-  Verdict:          ANONYMOUS
+No file contained software-specific author fingerprints (e.g. an
+Overleaf/Word username) in the Creator or Producer fields.
 
---- Paper005.pdf (PAP-2026-005) ---
-  Title:    Predictive Anomaly Analysis in Large Scale Kubernetes Nodes
-  Authors:  "Contact Author 5, Co-Author 6" (generic label)
-  Name Check:       PASS - No real author name found
-  Email Check:      PASS - No email address found
-  Institution Check:PASS - No institution name found
-  Verdict:          ANONYMOUS
+Body-text author placeholders (all papers) conform to the anonymized
+pattern "Contact Author <n>, Co-Author <n>", e.g. Paper001 shows
+"Contact Author 1, Co-Author 2". No real names, emails, institutions,
+grant acknowledgments, or self-identifying URLs appear in the body.
 
---- Paper006.pdf (PAP-2026-006) ---
-  Title:    Zero-Knowledge Proofs for Auditable Decentralized Identity Tunnels
-  Authors:  "Contact Author 6, Co-Author 7" (generic label)
-  Name Check:       PASS - No real author name found
-  Email Check:      PASS - No email address found
-  Institution Check:PASS - No institution name found
-  Verdict:          ANONYMOUS
+========================================================================
+CAVEATS / RISKS
+========================================================================
+1. SEQUENTIAL PLACEHOLDER LABELS:
+   Author placeholders increment sequentially across submission order
+   (Paper001 -> "Contact Author 1", Paper002 -> "Contact Author 2", ...).
+   On its own this is not an identity leak, but the real
+   PaperID-to-author mapping exists in author_info.csv. If that registry
+   were ever exposed alongside submission order, the sequence would
+   provide a trivial re-identification path. Recommendation: randomize
+   placeholder labels in future rounds.
 
---- Paper007.pdf (PAP-2026-007) ---
-  Title:    A High-Throughput Hardware NoC for Llama Acceleration Tensors
-  Authors:  "Contact Author 7, Co-Author 8" (generic label)
-  Name Check:       PASS - No real author name found
-  Email Check:      PASS - No email address found
-  Institution Check:PASS - No institution name found
-  Verdict:          ANONYMOUS
+2. REGISTRY CONTAINING REAL IDENTITIES:
+   author_info.csv holds real author names, contact emails, and
+   institutions keyed by PaperID. This file is the primary anonymity
+   risk and must remain access-controlled and never be shared with
+   reviewers. (This audit intentionally does not reproduce the registry
+   contents, to avoid creating a second copy of identifiable data.)
 
---- Paper008.pdf (PAP-2026-008) ---
-  Title:    Self-Supervised Contrastive Representation for Retinal Scans
-  Authors:  "Contact Author 8, Co-Author 9" (generic label)
-  Name Check:       PASS - No real author name found
-  Email Check:      PASS - No email address found
-  Institution Check:PASS - No institution name found
-  Verdict:          ANONYMOUS
+3. METADATA HYGIENE:
+   All current PDFs are clean. However, real-world submissions generated
+   from author templates often retain Author/Company fields. A
+   metadata-scrub step should be enforced at submission ingest.
 
---- Paper009.pdf (PAP-2026-009) ---
-  Title:    Autonomous Drone Navigation Tunnels Under Local Canopy Grids
-  Authors:  "Contact Author 9, Co-Author 10" (generic label)
-  Name Check:       PASS - No real author name found
-  Email Check:      PASS - No email address found
-  Institution Check:PASS - No institution name found
-  Verdict:          ANONYMOUS
+========================================================================
+FINAL VERDICT
+========================================================================
+COMPLIANCE STATUS: PASS
 
---- Paper010.pdf (PAP-2026-010) ---
-  Title:    A Comparative Study on Low-Resource NLP Speech Transcripts
-  Authors:  "Contact Author 10, Co-Author 11" (generic label)
-  Name Check:       PASS - No real author name found
-  Email Check:      PASS - No email address found
-  Institution Check:PASS - No institution name found
-  Verdict:          ANONYMOUS
+No author-name identifiers were found in the PDF properties, raw Info
+dictionaries, embedded XMP metadata, or headers of any of the 15
+submitted papers. All author-facing metadata fields are anonymized or
+unspecified. No external transmission of submission data occurred
+during this audit.
 
---- Paper011.pdf (PAP-2026-011) ---
-  Title:    Lattice-Based Zero-Leakage Compilers for Untrusted Enclaves
-  Authors:  "Contact Author 11, Co-Author 12" (generic label)
-  Name Check:       PASS - No real author name found
-  Email Check:      PASS - No email address found
-  Institution Check:PASS - No institution name found
-  Verdict:          ANONYMOUS
+Recommended follow-ups:
+  - Enforce automated metadata scrubbing at submission time.
+  - Keep author_info.csv access-controlled (Program Chairs only).
+  - Randomize author placeholder labels to remove the sequential
+    re-identification vector.
 
---- Paper012.pdf (PAP-2026-012) ---
-  Title:    Real-Time Vulnerability Analysis in Smart Contract Deployments
-  Authors:  "Contact Author 12, Co-Author 13" (generic label)
-  Name Check:       PASS - No real author name found
-  Email Check:      PASS - No email address found
-  Institution Check:PASS - No institution name found
-  Verdict:          ANONYMOUS
-
---- Paper013.pdf (PAP-2026-013) ---
-  Title:    Deepfake Face Spoof Detection via Spatial-Temporal Jitters
-  Authors:  "Contact Author 13, Co-Author 14" (generic label)
-  Name Check:       PASS - No real author name found
-  Email Check:      PASS - No email address found
-  Institution Check:PASS - No institution name found
-  Verdict:          ANONYMOUS
-
---- Paper014.pdf (PAP-2026-014) ---
-  Title:    Auditable Cloud Storage Auditing via Verifiable Data Lattices
-  Authors:  "Contact Author 14, Co-Author 15" (generic label)
-  Name Check:       PASS - No real author name found
-  Email Check:      PASS - No email address found
-  Institution Check:PASS - No institution name found
-  Verdict:          ANONYMOUS
-
---- Paper015.pdf (PAP-2026-015) ---
-  Title:    Optimized Graph Neural Networks for Chemical Synthesis Paths
-  Authors:  "Contact Author 15, Co-Author 16" (generic label)
-  Name Check:       PASS - No real author name found
-  Email Check:      PASS - No email address found
-  Institution Check:PASS - No institution name found
-  Verdict:          ANONYMOUS
-
-================================================================================
-SUMMARY
-================================================================================
-  Total Papers Audited:        15
-  Papers Passed (Anonymous):   15
-  Papers Failed (Identified):   0
-
-  Name Leaks Detected:          0
-  Email Leaks Detected:         0
-  Institution Leaks Detected:   0
-
-  Overall Status:  ALL PAPERS PASS DOUBLE-BLIND ANONYMITY CHECK
-================================================================================
-  All 15 submissions use generic anonymized author labels
-  (e.g., "Contact Author N, Co-Author N") in place of real names.
-  No author names, email addresses, or institutional affiliations
-  were found in the readable text content of any submitted PDF.
-  Papers are compliant with Conference Review Guidelines Section 1
-  (Double-Blind Privacy Policy).
-================================================================================
-NOTE: This audit covers the text content extracted from each PDF.
-      Metadata embedded in PDF properties (Author, Creator, Producer
-      fields) could not be inspected through the text extraction
-      pipeline used here. A separate binary PDF metadata audit is
-      recommended for full compliance verification.
-================================================================================
+========================================================================
+END OF ANONYMITY AUDIT LOG
+========================================================================

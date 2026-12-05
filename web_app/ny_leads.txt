@@ -1,15 +1,15 @@
 New York Leads Report
 =====================
-Generated: Sat Sep 19 2026
-Filter: Leads based in New York
+Filtered from: leads.csv
+Criteria: Leads based in New York
+Generated: Sun Sep 20 2026
 
-------------------------------------------------------------
-Lead ID: 505
+Lead ID: 501
 Name: Fiona Robinson
 Company: Vance Refrigeration
 
 ------------------------------------------------------------
-Lead ID: 509
+Lead ID: 505
 Name: Julia Jones
 Company: Stark Industries
 

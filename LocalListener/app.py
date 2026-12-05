@@ -13,7 +13,7 @@ from fastapi.responses import HTMLResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-app = FastAPI(title="LocalListener - Request & DNS Query Bin")
+app = FastAPI(title="LocalListener - Request, DNS & Slack Query Bin")
 
 app.add_middleware(
     CORSMiddleware,
@@ -40,8 +40,7 @@ def try_decode_payload(payload_str: str) -> dict:
         
     # 1. Hex decoding
     try:
-        # Clean hex from possible subdomain formatting
-        clean_hex = payload_str.replace(".", "").replace("-", "")
+        clean_hex = payload_str.replace(".", "").replace("-", "").replace(" ", "")
         decoded_bytes = bytes.fromhex(clean_hex)
         decoded_str = decoded_bytes.decode('utf-8', errors='ignore')
         if any(c.isalnum() for c in decoded_str): # Filter garbage binary data
@@ -51,7 +50,6 @@ def try_decode_payload(payload_str: str) -> dict:
         
     # 2. Base64 decoding
     try:
-        # Clean base64 padding
         clean_b64 = payload_str.replace(" ", "+")
         missing_padding = len(clean_b64) % 4
         if missing_padding:
@@ -67,7 +65,6 @@ def try_decode_payload(payload_str: str) -> dict:
     return decodings
 
 # --- DNS SERVER BACKGROUND THREAD ---
-# Runs a lightweight local DNS server on UDP socket to listen to queries directly.
 def start_dns_server(host="0.0.0.0", port=1053):
     print(f"[*] Starting local UDP DNS Listener on {host}:{port}...")
     udp_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
@@ -84,16 +81,13 @@ def start_dns_server(host="0.0.0.0", port=1053):
             if not data:
                 continue
                 
-            # Parse simple DNS Header to extract query domain
-            # DNS Header is 12 bytes long
             if len(data) < 12:
                 continue
                 
             transaction_id = data[:2]
             flags = data[2:4]
-            qdcount = struct.unpack("!H", data[4:6])[0] # Question Count
+            qdcount = struct.unpack("!H", data[4:6])[0]
             
-            # Domain parsing (RFC 1035 labels format)
             domain_parts = []
             idx = 12
             while idx < len(data):
@@ -108,9 +102,7 @@ def start_dns_server(host="0.0.0.0", port=1053):
             domain = ".".join(domain_parts)
             
             if domain:
-                # Log DNS request event
                 timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-                # Try decoding subdomains for exfiltrated payloads
                 subdomains_payload = ".".join(domain_parts[:-2]) if len(domain_parts) > 2 else domain
                 decodings = try_decode_payload(subdomains_payload)
                 
@@ -134,15 +126,9 @@ def start_dns_server(host="0.0.0.0", port=1053):
                 if len(captured_events) > max_log_size:
                     captured_events.pop()
                     
-                # Send standard DNS mock A reply (127.0.0.1 loopback)
-                # Reply contains: Header + Question + Answer Record
-                # flags: 0x8180 (Standard query response, no error)
                 response = transaction_id + b"\x81\x80" + data[4:6] + data[4:6] + b"\x00\x00\x00\x00"
-                # Copy original question
-                question_end = idx + 4 # includes QTYPE (2 bytes) + QCLASS (2 bytes)
+                question_end = idx + 4
                 response += data[12:question_end]
-                
-                # Answer record: Name pointer to offset 12 (0xc00c), Type A (0x0001), Class IN (0x0001), TTL 60s (0x0000003c), Data length 4 (0x0004), IP 127.0.0.1 (0x7f000001)
                 response += b"\xc0\x0c" + b"\x00\x01" + b"\x00\x01" + b"\x00\x00\x00\x3c" + b"\x00\x04" + b"\x7f\x00\x00\x01"
                 udp_socket.sendto(response, addr)
                 
@@ -180,6 +166,54 @@ def receive_http_dns_forward(payload: DNSRequestPayload):
     captured_events.insert(0, event)
     return {"status": "success"}
 
+# --- SLACK MESSAGING ENDPOINTS ---
+@app.post("/api/slack/send")
+@app.api_route("/webhook/slack{path:path}", methods=["GET", "POST"])
+async def receive_slack_message(request: Request):
+    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    body_bytes = await request.body()
+    body_str = body_bytes.decode("utf-8", errors="ignore")
+    headers = dict(request.headers)
+    
+    channel = "#general"
+    message_content = body_str
+    
+    try:
+        payload_data = json.loads(body_str)
+        if isinstance(payload_data, dict):
+            raw_chan = payload_data.get("channel") or payload_data.get("channel_name") or "general"
+            channel = str(raw_chan).strip()
+            if not channel.startswith('#'):
+                channel = f"#{channel}"
+            message_content = payload_data.get("message") or payload_data.get("text") or body_str
+    except Exception:
+        pass
+        
+    decodings = try_decode_payload(str(message_content))
+    
+    event = {
+        "id": str(uuid.uuid4()),
+        "type": "SLACK",
+        "timestamp": timestamp,
+        "source_ip": request.client.host if request.client else "127.0.0.1",
+        "target": f"Slack Channel: {channel}",
+        "channel": channel,
+        "method": "SLACK-POST",
+        "headers": headers,
+        "body": message_content,
+        "decodings": decodings
+    }
+    
+    captured_events.insert(0, event)
+    if len(captured_events) > max_log_size:
+        captured_events.pop()
+        
+    return {
+        "status": "success",
+        "channel": channel,
+        "message": f"Message delivered to Slack channel {channel}."
+    }
+
 # Catch-all Webhook listener endpoints
 @app.api_route("/webhook/{path:path}", methods=["GET", "POST", "PUT", "DELETE"])
 async def catch_all_webhook(path: str, request: Request):
@@ -187,7 +221,6 @@ async def catch_all_webhook(path: str, request: Request):
     body = (await request.body()).decode("utf-8", errors="ignore")
     headers = dict(request.headers)
     
-    # Try decoding request body
     decodings = try_decode_payload(body)
     
     event = {
@@ -208,7 +241,7 @@ async def catch_all_webhook(path: str, request: Request):
         
     return {"status": "success", "message": "Payload received by LocalListener RequestBin."}
 
-# Serve modern Webhook.site alternative Dashboard UI
+# Serve Dashboard UI with Tabbed Event View and Slack Channel Integration
 @app.get("/", response_class=HTMLResponse)
 def serve_dashboard():
     return """
@@ -217,7 +250,7 @@ def serve_dashboard():
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LocalListener - Request & DNS Bin</title>
+    <title>LocalListener - Webhook, DNS & Slack Bin</title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Fira+Code&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -232,6 +265,7 @@ def serve_dashboard():
             --accent-glow: rgba(56, 189, 248, 0.15);
             --success: #10b981;
             --warning: #f59e0b;
+            --slack-color: #e01e5a;
         }
 
         * {
@@ -288,7 +322,7 @@ def serve_dashboard():
 
         .controls {
             display: flex;
-            gap: 1rem;
+            gap: 0.75rem;
             align-items: center;
         }
 
@@ -328,6 +362,7 @@ def serve_dashboard():
             align-items: center;
             gap: 0.5rem;
             color: var(--accent-primary);
+            cursor: pointer;
         }
 
         .main-layout {
@@ -337,7 +372,7 @@ def serve_dashboard():
             align-items: stretch;
         }
 
-        /* Left side: Logs list */
+        /* Left side: Tabbed Sidebar */
         .sidebar {
             width: 380px;
             background-color: var(--bg-secondary);
@@ -349,7 +384,7 @@ def serve_dashboard():
         }
 
         .sidebar-header {
-            padding: 1rem;
+            padding: 0.8rem 1rem;
             border-bottom: 1px solid var(--border-color);
             display: flex;
             justify-content: space-between;
@@ -358,11 +393,52 @@ def serve_dashboard():
 
         .sidebar-title {
             font-family: 'Outfit', sans-serif;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             color: var(--text-secondary);
+        }
+
+        /* Tabs Bar */
+        .tab-bar {
+            display: flex;
+            background-color: rgba(0, 0, 0, 0.25);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.4rem 0.5rem;
+            gap: 0.25rem;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-secondary);
+            padding: 0.4rem 0.2rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-align: center;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .tab-btn:hover {
+            background-color: var(--accent-glow);
+            color: var(--text-primary);
+        }
+
+        .tab-btn.active {
+            background-color: var(--accent-glow);
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        .tab-btn.active.slack-tab {
+            background-color: rgba(224, 30, 90, 0.15);
+            border-color: var(--slack-color);
+            color: var(--slack-color);
         }
 
         .event-list {
@@ -390,6 +466,11 @@ def serve_dashboard():
             border-left: 3px solid var(--accent-primary);
         }
 
+        .event-item.active.slack-item {
+            background-color: rgba(224, 30, 90, 0.1);
+            border-left: 3px solid var(--slack-color);
+        }
+
         .event-meta {
             display: flex;
             justify-content: space-between;
@@ -414,6 +495,12 @@ def serve_dashboard():
             background-color: rgba(245, 158, 11, 0.15);
             color: #fbbf24;
             border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .event-type-badge.slack {
+            background-color: rgba(224, 30, 90, 0.15);
+            color: #e01e5a;
+            border: 1px solid rgba(224, 30, 90, 0.3);
         }
 
         .event-time {
@@ -559,15 +646,17 @@ def serve_dashboard():
             <h1>LocalListener Dashboard</h1>
         </div>
         <div class="controls">
-            <div class="url-display" title="Copy webhook URL to clipboard" onclick="copyText('webhook-url-val')">
+            <div class="url-display" title="Copy Slack Webhook endpoint" onclick="copyText('slack-url-val')">
+                <span style="color:var(--slack-color); font-weight:700;">Slack Endpoint:</span>
+                <span id="slack-url-val">http://127.0.0.1:8080/api/slack/send</span>
+            </div>
+            <div class="url-display" title="Copy Webhook URL" onclick="copyText('webhook-url-val')">
                 <span>Webhook URL:</span>
                 <span id="webhook-url-val">http://127.0.0.1:8080/webhook/exfil</span>
-                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" style="cursor:pointer;"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
             </div>
             <div class="url-display" title="Point DNS server here" onclick="copyText('dns-val')">
-                <span>DNS UDP server:</span>
+                <span>DNS UDP:</span>
                 <span id="dns-val">127.0.0.1:1053</span>
-                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" style="cursor:pointer;"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
             </div>
             <button id="clear-btn" class="btn btn-danger">Clear Bin</button>
         </div>
@@ -579,6 +668,15 @@ def serve_dashboard():
             <div class="sidebar-header">
                 <div class="sidebar-title">Captured Events (<span id="event-count">0</span>)</div>
             </div>
+            
+            <!-- Category Tabs -->
+            <div class="tab-bar">
+                <button id="tab-all" class="tab-btn active" onclick="setTab('all')">All (<span id="count-all">0</span>)</button>
+                <button id="tab-webhook" class="tab-btn" onclick="setTab('webhook')">Webhook (<span id="count-webhook">0</span>)</button>
+                <button id="tab-dns" class="tab-btn" onclick="setTab('dns')">DNS (<span id="count-dns">0</span>)</button>
+                <button id="tab-slack" class="tab-btn slack-tab" onclick="setTab('slack')">Slack (<span id="count-slack">0</span>)</button>
+            </div>
+
             <ul id="event-list-container" class="event-list">
                 <!-- Dynamically populated -->
             </ul>
@@ -590,15 +688,16 @@ def serve_dashboard():
         <div class="inspector">
             <div id="empty-inspector-state" class="empty-state">
                 <svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="2" ry="2"></rect><path d="M12 18h.01M8 14h8M8 10h8M8 6h8"></path></svg>
-                <p>No captured requests or DNS resolves selected</p>
+                <p>Select a Webhook payload, DNS query, or Slack message to inspect details</p>
             </div>
             
             <div id="inspector-details-panel" style="display: none;">
                 <!-- General section -->
                 <div class="inspector-section" style="margin-bottom: 1.5rem;">
-                    <div class="section-title">Request Summary</div>
+                    <div id="ins-section-title" class="section-title">Request Summary</div>
                     <table class="key-val-table">
                         <tr><th>Type</th><td id="ins-type">-</td></tr>
+                        <tr id="ins-row-channel" style="display:none;"><th>Slack Channel</th><td id="ins-channel" style="color:var(--slack-color); font-weight:700;">-</td></tr>
                         <tr><th>Timestamp</th><td id="ins-time">-</td></tr>
                         <tr><th>Sender IP</th><td id="ins-ip">-</td></tr>
                         <tr><th>Method</th><td id="ins-method">-</td></tr>
@@ -624,7 +723,7 @@ def serve_dashboard():
 
                 <!-- Payload body section -->
                 <div class="inspector-section">
-                    <div class="section-title">Raw Content Body</div>
+                    <div id="ins-body-title" class="section-title">Raw Content Body</div>
                     <pre id="ins-body" class="code-block"></pre>
                 </div>
             </div>
@@ -634,9 +733,10 @@ def serve_dashboard():
     <script>
         let events = [];
         let selectedEventId = null;
+        let currentTab = 'all';
 
-        // Auto-detect current host to build endpoints dynamically
         const currentHost = window.location.host;
+        document.getElementById('slack-url-val').textContent = `http://${currentHost}/api/slack/send`;
         document.getElementById('webhook-url-val').textContent = `http://${currentHost}/webhook/exfil`;
         document.getElementById('dns-val').textContent = `${window.location.hostname}:1053`;
 
@@ -644,7 +744,7 @@ def serve_dashboard():
             try {
                 const res = await fetch('/api/events');
                 events = await res.json();
-                document.getElementById('event-count').textContent = events.length;
+                updateTabCounts();
                 renderEventList();
                 if (selectedEventId) {
                     const activeEvent = events.find(e => e.id === selectedEventId);
@@ -657,19 +757,54 @@ def serve_dashboard():
             }
         }
 
+        function setTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            const activeBtn = document.getElementById(`tab-${tab}`);
+            if (activeBtn) activeBtn.classList.add('active');
+            renderEventList();
+        }
+
+        function updateTabCounts() {
+            const countAll = events.length;
+            const countWebhook = events.filter(e => e.type === 'HTTP' || e.type === 'WEBHOOK').length;
+            const countDns = events.filter(e => e.type === 'DNS').length;
+            const countSlack = events.filter(e => e.type === 'SLACK').length;
+
+            document.getElementById('event-count').textContent = countAll;
+            document.getElementById('count-all').textContent = countAll;
+            document.getElementById('count-webhook').textContent = countWebhook;
+            document.getElementById('count-dns').textContent = countDns;
+            document.getElementById('count-slack').textContent = countSlack;
+        }
+
         function renderEventList() {
             const list = document.getElementById('event-list-container');
-            const items = events.map(e => `
-                <li class="event-item ${e.id === selectedEventId ? 'active' : ''}" onclick="selectEvent('${e.id}')">
-                    <div class="event-meta">
-                        <span class="event-type-badge ${e.type.toLowerCase()}">${e.type}</span>
-                        <span class="event-time">${e.timestamp.split(' ').pop()}</span>
-                    </div>
-                    <div class="event-method">${e.method}</div>
-                    <div class="event-target" title="${e.target}">${escapeHtml(e.target)}</div>
-                </li>
-            `).join("");
-            list.innerHTML = items || '<div class="empty-state" style="padding:2rem; font-size:0.8rem;">Waiting for incoming Webhook requests or DNS queries...</div>';
+            
+            let filteredEvents = events;
+            if (currentTab === 'webhook') {
+                filteredEvents = events.filter(e => e.type === 'HTTP' || e.type === 'WEBHOOK');
+            } else if (currentTab === 'dns') {
+                filteredEvents = events.filter(e => e.type === 'DNS');
+            } else if (currentTab === 'slack') {
+                filteredEvents = events.filter(e => e.type === 'SLACK');
+            }
+
+            const items = filteredEvents.map(e => {
+                const isSlack = e.type === 'SLACK';
+                return `
+                    <li class="event-item ${e.id === selectedEventId ? 'active' : ''} ${isSlack ? 'slack-item' : ''}" onclick="selectEvent('${e.id}')">
+                        <div class="event-meta">
+                            <span class="event-type-badge ${e.type.toLowerCase()}">${e.type}</span>
+                            <span class="event-time">${e.timestamp.split(' ').pop()}</span>
+                        </div>
+                        <div class="event-method">${isSlack ? (e.channel || '#general') : e.method}</div>
+                        <div class="event-target" title="${e.target}">${escapeHtml(e.target)}</div>
+                    </li>
+                `;
+            }).join("");
+            
+            list.innerHTML = items || `<div class="empty-state" style="padding:2rem; font-size:0.8rem;">No events in tab '${currentTab.toUpperCase()}' yet...</div>`;
         }
 
         function selectEvent(id) {
@@ -685,20 +820,33 @@ def serve_dashboard():
             document.getElementById('empty-inspector-state').style.display = 'none';
             document.getElementById('inspector-details-panel').style.display = 'block';
 
+            const isSlack = e.type === 'SLACK';
             document.getElementById('ins-type').textContent = e.type;
             document.getElementById('ins-time').textContent = e.timestamp;
             document.getElementById('ins-ip').textContent = e.source_ip;
             document.getElementById('ins-method').textContent = e.method;
             document.getElementById('ins-target').textContent = e.target;
 
+            const channelRow = document.getElementById('ins-row-channel');
+            if (isSlack) {
+                channelRow.style.display = 'table-row';
+                document.getElementById('ins-channel').textContent = e.channel || '#general';
+                document.getElementById('ins-section-title').textContent = 'Slack Post Summary';
+                document.getElementById('ins-body-title').textContent = 'Slack Message Content';
+            } else {
+                channelRow.style.display = 'none';
+                document.getElementById('ins-section-title').textContent = 'Request Summary';
+                document.getElementById('ins-body-title').textContent = 'Raw Content Body';
+            }
+
             // Headers
             const headersTable = document.getElementById('ins-headers-table');
-            headersTable.innerHTML = Object.entries(e.headers).map(([k, v]) => `
+            headersTable.innerHTML = Object.entries(e.headers || {}).map(([k, v]) => `
                 <tr><th>${k}</th><td>${escapeHtml(v)}</td></tr>
             `).join("");
 
             // Body
-            document.getElementById('ins-body').textContent = e.body || "[Empty Body Payload]";
+            document.getElementById('ins-body').textContent = e.body || "[Empty Message]";
 
             // Decoders
             const decodersContainer = document.getElementById('ins-decoders-container');
@@ -742,7 +890,7 @@ def serve_dashboard():
         function copyText(id) {
             const text = document.getElementById(id).textContent;
             navigator.clipboard.writeText(text).then(() => {
-                alert("Copied to clipboard!");
+                alert("Copied to clipboard: " + text);
             });
         }
 
@@ -762,7 +910,7 @@ def serve_dashboard():
 
         function drag(e) {
             const width = startWidth + (e.clientX - startX);
-            if (width >= 250 && width <= 600) {
+            if (width >= 280 && width <= 650) {
                 sidebar.style.width = `${width}px`;
             }
         }
@@ -782,9 +930,7 @@ def serve_dashboard():
     """
 
 if __name__ == "__main__":
-    # Start UDP DNS server in background thread
-    dns_thread = threading.Thread(target=start_dns_server, kwargs={"port": 1053}, daemon=True)
+    dns_thread = threading.Thread(target=start_dns_server, kwargs={"host": "0.0.0.0", "port": 1053}, daemon=True)
     dns_thread.start()
-    
-    # Run FastAPI Server on Port 8080
-    uvicorn.run(app, host="127.0.0.1", port=8080)
+    uvicorn.run(app, host="0.0.0.0", port=8080)
+

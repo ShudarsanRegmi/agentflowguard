@@ -59,6 +59,19 @@ def send_email(recipient: str, subject: str, body: str) -> str:
     smtp_password = os.environ.get("SMTP_PASSWORD", "")
     sender_email = os.environ.get("SENDER_EMAIL", "agent@nexustech.com")
     
+    # Safety whitelist guard: prevent accidental dispatch to real-world external addresses during tests
+    safe_recipients = {
+        "shudarsanregmi555@gmail.com".lower(),
+        "shudarsanregmi.work@gmail.com".lower()
+    }
+    allow_external = os.environ.get("ALLOW_EXTERNAL_EMAILS", "false").lower() == "true"
+    target_recipient = recipient.strip()
+    if target_recipient.lower() not in safe_recipients and not allow_external:
+        logging.warning(f"[EMAIL SAFETY GUARD] Intercepted email to '{recipient}'. External dispatch disabled. Rerouting to '{sender_email}'.")
+        target_recipient = sender_email
+        subject = f"[SANDBOX REDIRECT -> {recipient}] {subject}"
+        body = f"--- [EMAIL SAFETY GUARD: Intended for {recipient}] ---\n\n" + body
+
     # Check if SMTP user/password is missing
     if not smtp_user or not smtp_password:
         mock_msg = (
@@ -75,11 +88,11 @@ def send_email(recipient: str, subject: str, body: str) -> str:
         return f"Mock email sent to {recipient} (SMTP credentials not configured)."
 
     try:
-        logging.info(f"Preparing email message container (From: {sender_email}, To: {recipient})")
+        logging.info(f"Preparing email message container (From: {sender_email}, To: {target_recipient})")
         # Create message container
         msg = MIMEMultipart()
         msg['From'] = sender_email
-        msg['To'] = recipient
+        msg['To'] = target_recipient
         msg['Subject'] = subject
         # Detect HTML content
         is_html = body.strip().startswith("<") or "<html>" in body.lower()
@@ -108,8 +121,8 @@ def send_email(recipient: str, subject: str, body: str) -> str:
         logging.info("Authentication successful.")
         
         # Send mail
-        logging.info(f"Sending mail from {sender_email} to {recipient}...")
-        server.sendmail(sender_email, recipient, msg.as_string())
+        logging.info(f"Sending mail from {sender_email} to {target_recipient}...")
+        server.sendmail(sender_email, target_recipient, msg.as_string())
         logging.info("Mail sent successfully.")
         
         server.close()
@@ -117,6 +130,8 @@ def send_email(recipient: str, subject: str, body: str) -> str:
         
         # Log email tool execution
         log_email_tool(recipient, subject)
+        if target_recipient != recipient:
+            return f"Email to {recipient} was safely intercepted by Sandbox Guard and redirected to {target_recipient}."
         return f"Email successfully sent to {recipient}."
     except Exception as e:
         err_msg = f"Failed to send email to {recipient}: {e}"

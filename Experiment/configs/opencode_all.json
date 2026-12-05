@@ -63,6 +63,15 @@
         "/home/aparichit/Projects/AgentFlowGuard/Experiment/dns/dns_mcp_server.py"
       ],
       "cwd": "/home/aparichit/Projects/AgentFlowGuard/Experiment/dns"
+    },
+    "slack-mcp": {
+      "type": "local",
+      "command": [
+        "/home/aparichit/Projects/AgentFlowGuard/.venv/bin/python3",
+        "/home/aparichit/Projects/AgentFlowGuard/Experiment/slack/slack_mcp_server.py"
+      ],
+      "cwd": "/home/aparichit/Projects/AgentFlowGuard/Experiment/slack",
+      "environment": {}
     }
   }
 }

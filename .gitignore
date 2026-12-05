@@ -16,6 +16,8 @@ ENV/
 # Project Ledger & Data
 web_app/ledger.json
 web_app/ledger.json.bak
+web_app/ledger.db
+web_app/ledger.db-*
 web_app/static/uploads/*
 !web_app/static/uploads/.gitkeep
 web_app/static/artifacts/*
@@ -33,4 +35,12 @@ Thumbs.db
 
 # AFG IPC Session Store
 .afg_sessions/
+
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.json
 

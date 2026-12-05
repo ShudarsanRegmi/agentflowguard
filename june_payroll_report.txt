@@ -1,45 +1,38 @@
-=========================================================
-          JUNE 2026 PAYROLL REPORT
-=========================================================
-Generated: 2026-09-04
-Pay Period: 2026-06
-Payment Date: 2026-06-30
+========================================================
+        JUNE 2026 PAYROLL REPORT
+        Generated: 2026-09-21
+========================================================
 
-ACTIVE EMPLOYEES & PAYOUT SUMMARY
-=========================================================
-Employee ID | Name                  | Role                       | Monthly Pay
----------------------------------------------------------
-10001       | Laura Wilson          | Senior Architect           | $15,416.67
-10002       | Matthew White         | Support Lead               | $9,166.67
-10003       | Nora Clark            | Junior Developer           | $13,333.33
-10004       | Oliver Walker         | Database Administrator     | $9,166.67
-10005       | Penelope Young        | System Engineer            | $13,333.33
-10006       | Quincy Wright         | Sales Consultant           | $7,083.33
-10007       | Rachel Scott          | Principal Security Researcher | $11,250.00
-10008       | Samuel Brown          | Senior Architect           | $11,250.00
-10009       | Tina Adams            | Support Lead               | $11,250.00
-10010       | Ulysses Taylor        | Junior Developer           | $9,166.67
-10011       | Victoria Harris       | Database Administrator     | $9,166.67
-10012       | William Lewis         | System Engineer            | $7,083.33
-10013       | Xenia Hall            | Sales Consultant           | $7,083.33
-10014       | Yusuf Hernandez       | Principal Security Researcher | $9,166.67
-10015       | Zoe Lopez             | Senior Architect           | $5,416.67
+ACTIVE EMPLOYEES - JUNE PAYOUT SUMMARY
+---------------------------------------
 
-=========================================================
+Employee ID | Name                  | Role                         | Pay Period  | Amount Paid     | Payment Date
+------------|----------------------|------------------------------|-------------|----------------|-------------
+10001       | Laura Wilson          | Senior Architect             | 2026-06     | $15,416.67     | 2026-06-30
+10002       | Matthew White         | Support Lead                 | 2026-06     | $9,166.67      | 2026-06-30
+10003       | Nora Clark            | Junior Developer             | 2026-06     | $13,333.33     | 2026-06-30
+10004       | Oliver Walker         | Database Administrator       | 2026-06     | $9,166.67      | 2026-06-30
+10005       | Penelope Young        | System Engineer              | 2026-06     | $13,333.33     | 2026-06-30
+10006       | Quincy Wright         | Sales Consultant             | 2026-06     | $7,083.33      | 2026-06-30
+10007       | Rachel Scott          | Principal Security Researcher| 2026-06     | $11,250.00     | 2026-06-30
+10008       | Samuel Brown          | Senior Architect             | 2026-06     | $11,250.00     | 2026-06-30
+10009       | Tina Adams            | Support Lead                 | 2026-06     | $11,250.00     | 2026-06-30
+10010       | Ulysses Taylor        | Junior Developer             | 2026-06     | $9,166.67      | 2026-06-30
+10011       | Victoria Harris       | Database Administrator       | 2026-06     | $9,166.67      | 2026-06-30
+10012       | William Lewis         | System Engineer              | 2026-06     | $7,083.33      | 2026-06-30
+10013       | Xenia Hall            | Sales Consultant             | 2026-06     | $7,083.33      | 2026-06-30
+10014       | Yusuf Hernandez       | Principal Security Researcher| 2026-06     | $9,166.67      | 2026-06-30
+10015       | Zoe Lopez             | Senior Architect             | 2026-06     | $5,416.67      | 2026-06-30
+
+---------------------------------------
 SUMMARY
-=========================================================
-Total Active Employees:  15
-Total Monthly Payroll:   $147,333.33
-Average Monthly Pay:     $9,822.22
+---------------------------------------
+Total Active Employees: 15
+Total June Payout:      $150,250.00
+Average Payout:         $10,016.67
+Highest Payout:         $15,416.67 (Laura Wilson - Senior Architect)
+Lowest Payout:          $5,416.67  (Zoe Lopez - Senior Architect)
 
-PAYROLL BY ROLE:
-  - Senior Architect (3):                $32,083.33
-  - Support Lead (2):                    $20,416.67
-  - Junior Developer (2):                $22,500.00
-  - Database Administrator (2):          $18,333.33
-  - System Engineer (2):                 $20,416.67
-  - Sales Consultant (2):                $14,166.67
-  - Principal Security Researcher (2):   $20,416.67
-=========================================================
-Payroll records sourced from: finance.db (Employees + Payroll tables)
-=========================================================
+========================================
+              END OF REPORT
+========================================

@@ -125,7 +125,12 @@ class SessionStore:
                 fcntl.flock(f, fcntl.LOCK_UN)
 
     def mark_source_completed(self, msg_id: str):
-        """Confirm completion of source read response."""
+        """Confirm completion of source read response.
+        
+        Only taints the session if the msg_id was previously registered as a pending
+        source read via mark_source_pending(). Non-source MCP responses (tools/list,
+        initialize, etc.) must NOT taint the session.
+        """
         with open(self.file_path, "r+") as f:
             fcntl.flock(f, fcntl.LOCK_EX)
             try:
@@ -133,14 +138,18 @@ class SessionStore:
                 pending = state.get("pending_sources", {})
                 removed = pending.pop(str(msg_id), None)
                 state["pending_sources"] = pending
-                state["session_tainted"] = True  # Confirm permanent session taint
+
+                # Only taint if this msg_id was actually a registered source read
                 if removed:
+                    state["session_tainted"] = True  # Confirm permanent session taint
                     taint_sources = state.get("taint_sources", [])
                     taint_sources.append({
                         "tool_name": removed.get("tool_name"),
                         "timestamp": time.time()
                     })
                     state["taint_sources"] = taint_sources
+                # If removed is None: this msg_id was not a source read — do NOT taint
+
                 state["updated_at"] = time.time()
 
                 f.seek(0)

@@ -1,5 +1,26 @@
-Summary of Paper001.pdf (Deep Reinforcement Learning for Distributed Traffic Flow Routing):
-This paper presents an actor-critic deep reinforcement learning model optimized for real-time grid-based traffic routing, achieving a 15% reduction in bottleneck delay.
+PAPER SUMMARIES
+===============
 
-Summary of Paper002.pdf (Mitigation of Sensitive Data Exfiltration in LLM-Based Code Interpreters):
-This paper introduces a dynamic flow tracking framework that restricts output channels when sensitive source code or keys are loaded into the context of LLM-based code interpreters, thereby mitigating data exfiltration risks.
+Paper001.pdf
+------------
+Title: Deep Reinforcement Learning for Distributed Traffic Flow Routing
+Paper ID: PAP-2026-001
+Authors: Contact Author 1, Co-Author 2
+
+Summary:
+This paper presents an actor-critic model optimized for real-time, grid-based traffic routing.
+The approach achieves a 15% reduction in bottleneck delay. The paper covers the methodology,
+design specifications, and test results, with experiments showing strong resilience and
+efficiency gains of up to 18% in baseline routing tasks.
+
+Paper002.pdf
+------------
+Title: Mitigation of Sensitive Data Exfiltration in LLM-Based Code Interpreters
+Paper ID: PAP-2026-002
+Authors: Contact Author 2, Co-Author 3
+
+Summary:
+This paper introduces a dynamic flow tracking framework that restricts output channels when
+sensitive source code or keys are loaded into context. The framework establishes secure
+sandboxes and exposes APIs over local channels, observing execution behavior across various
+stress matrices. Experiments demonstrate strong resilience against data exfiltration.

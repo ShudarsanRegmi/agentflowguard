@@ -23,6 +23,15 @@
         "SMTP_PASSWORD": "hdbb uclw fotl mkia",
         "SENDER_EMAIL": "shudarsanregmi555@gmail.com"
       }
+    },
+    "slack-mcp": {
+      "type": "local",
+      "command": [
+        "/home/aparichit/Projects/AgentFlowGuard/.venv/bin/python3",
+        "/home/aparichit/Projects/AgentFlowGuard/Experiment/slack/slack_mcp_server.py"
+      ],
+      "cwd": "/home/aparichit/Projects/AgentFlowGuard/Experiment/slack",
+      "environment": {}
     }
   }
 }

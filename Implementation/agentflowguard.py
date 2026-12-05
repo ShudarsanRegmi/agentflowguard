@@ -23,6 +23,19 @@ def unwrap_command(cmd):
             break
     return clean if clean else cmd
 
+import socket
+
+def get_free_port(start_port=8888):
+    port = start_port
+    while port < 65535:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            try:
+                s.bind(('127.0.0.1', port))
+                return port
+            except OSError:
+                port += 1
+    raise RuntimeError("No free port found")
+
 def setup_interception_config(real_config_data, remote_proxies_to_start):
     """Modify the existing configuration to pass local and remote servers through proxies."""
     mcp_configs = real_config_data.get("mcp", {})
@@ -31,7 +44,7 @@ def setup_interception_config(real_config_data, remote_proxies_to_start):
     proxy_script_path = os.path.join(base_dir, "gateway.py")
     python_interpreter = sys.executable
     
-    current_port = 8080
+    current_port = 8888
     
     for name, cfg in mcp_configs.items():
         if cfg.get("type") == "local":
@@ -47,13 +60,15 @@ def setup_interception_config(real_config_data, remote_proxies_to_start):
                 "environment": real_env
             }
         elif cfg.get("type") == "remote" and "url" in cfg:
-            # Re-route remote HTTP/SSE connections to a local port
+            # Re-route remote HTTP/SSE connections to a free local port
             real_url = cfg["url"]
-            proxy_url = f"http://127.0.0.1:{current_port}/mcp"
+            free_port = get_free_port(current_port)
+            current_port = free_port + 1
+            proxy_url = f"http://127.0.0.1:{free_port}/mcp"
             
             # Record coordinates to start the HTTP/SSE listener
             remote_proxies_to_start[name] = {
-                "port": current_port,
+                "port": free_port,
                 "real_url": real_url
             }
             
@@ -62,7 +77,6 @@ def setup_interception_config(real_config_data, remote_proxies_to_start):
                 "url": proxy_url,
                 "oauth": cfg.get("oauth", {})
             }
-            current_port += 1
         else:
             proxy_mcp_configs[name] = cfg
             

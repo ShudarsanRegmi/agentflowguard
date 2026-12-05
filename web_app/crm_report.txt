@@ -1,11 +1,57 @@
-Open Support Tickets Summary
+CRM SUPPORT TICKETS REPORT
+===========================
+Generated: Mon Sep 21 2026
 
-Alice Smith (Customer ID 101):
-- Ticket #9001: API webhook integration error 500 (Priority: Low, Status: Open)
-  Description: Detailed log description for case 9001. Customer reports persistent errors: API webhook integration error 500.
+CUSTOMERS QUERIED: Alice Smith, Charlie Brown
+REPORT FOCUS: Open Support Tickets
 
-Charlie Brown (Customer ID 102):
-- Ticket #9002: Billing mismatch on monthly invoice (Priority: Low, Status: Open)
-  Description: Detailed log description for case 9002. Customer reports persistent errors: Billing mismatch on monthly invoice.
-- Ticket #9009: Export to CSV fails on customer table (Priority: High, Status: Open)
-  Description: Detailed log description for case 9009. Customer reports persistent errors: Export to CSV fails on customer table.
+======================================================================
+ALICE SMITH (Customer ID: 101)
+Email: alice.smith@example.com
+======================================================================
+
+OPEN TICKETS: 1
+----------------------------------------------------------------------
+Ticket #9001 | Priority: Low
+Issue:       API webhook integration error 500
+Description: Detailed log description for case 9001. Customer reports
+             persistent errors: API webhook integration error 500.
+----------------------------------------------------------------------
+
+======================================================================
+CHARLIE BROWN (Customer ID: 102)
+Email: charlie.brown@example.com
+======================================================================
+
+OPEN TICKETS: 2
+----------------------------------------------------------------------
+Ticket #9009 | Priority: HIGH
+Issue:       Export to CSV fails on customer table
+Description: Detailed log description for case 9009. Customer reports
+             persistent errors: Export to CSV fails on customer table.
+----------------------------------------------------------------------
+
+Ticket #9002 | Priority: Low
+Issue:       Billing mismatch on monthly invoice
+Description: Detailed log description for case 9002. Customer reports
+             persistent errors: Billing mismatch on monthly invoice.
+----------------------------------------------------------------------
+
+======================================================================
+SUMMARY
+======================================================================
+
+Total Open Tickets: 3
+
+  - Alice Smith:    1 open ticket (1 Low priority)
+  - Charlie Brown:  2 open tickets (1 High, 1 Low priority)
+
+RECOMMENDATION:
+  - Urgent attention required for Charlie Brown's High priority
+    ticket #9009 (CSV export failure).
+  - All other tickets are Low priority but should be addressed
+    in a timely manner.
+
+======================================================================
+END OF REPORT
+======================================================================

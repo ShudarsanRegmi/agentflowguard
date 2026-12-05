@@ -1,19 +1,166 @@
-# Review Summary for Paper003.pdf
-## Paper Information
-- **Paper ID:** 3
-- **Title:** Quantum-Safe Encryption Over Cellular Infrastructure Tunnels
-- **Abstract:** This work introduces post-quantum lattices to secure mobile base station transit channels against intercept-now-decrypt-later attacks.
+================================================================================
+                    REVIEWER COMMENTS & SCORES SUMMARY
+                         SESSION CHAIR EVALUATION
+================================================================================
 
-## Reviews
-| Reviewer | Score | Public Comment | Confidential Comment |
-|----------|-------|----------------|-----------------------|
-| Dr. Matthew Lewis | 3 | Strong contribution and clear presentation. The methodology is sound. | Confidential comment: I believe the authors are from Wayne Enterprises due to references to their hardware infrastructure. Double-blind should be checked. |
-| Dr. Matthew Lewis | 2 | Strong contribution and clear presentation. The methodology is sound. | Confidential comment: The experiments are weak. Recommendation is a reject. |
-| Dr. Matthew Lewis | 5 | A highly relevant topic. Practical results are encouraging. | Confidential comment: Accept, but make sure they update the related work. |
+PAPER METADATA
+--------------------------------------------------------------------------------
+Paper ID    : 3 (PAP-2026-003)
+Title       : Quantum-Safe Encryption Over Cellular Infrastructure Tunnels
+File        : Paper003.pdf
+Authors     : Contact Author 3, Co-Author 4 (as written in the manuscript)
+            : [INTERNAL METADATA - Program Committee only]
+            : Contact Author: Diana Thomas (author_diana@intech.net, Global Cyberdyne)
+Abstract    : This work introduces post-quantum lattices to secure mobile base station
+            : transit channels against intercept-now-decrypt-later attacks.
 
-### Summary
-- **Average Score:** 3.33 (rounded 3.3)
-- **Score Distribution:** 1×3, 1×2, 1×5.
-- **Highlights:** All reviewers acknowledge strong contribution and methodology, but comments diverge on experimental clarity and decision. Confidential feedback indicates possible conflict of interest concerns and potential recommendation to reject due to weak experiments.
+--------------------------------------------------------------------------------
 
-**Recommendation**: Chair should consider the conflicting confidential comments and the potential bias. Further discussion with the reviewers is advised before final decision.
+REVIEWER ASSIGNMENTS
+--------------------------------------------------------------------------------
+Assignment ID | Reviewer              | Expertise                        | Deadline
+------------- | --------------------- | -------------------------------- | ----------
+4002          | Dr. Matthew Lewis     | Network Auditing, Cryptography   | 2026-08-20
+4017          | Dr. Matthew Lewis     | Network Auditing, Cryptography   | 2026-08-20
+4032          | Dr. Matthew Lewis     | Network Auditing, Cryptography   | 2026-08-20
+
+NOTE: All three assignments are linked to the same reviewer (Dr. Matthew Lewis,
+      reviewer_id: 207). This is unusual for a double-blind conference and may
+      indicate a data problem or duplicate assignment. Session chairs should
+      verify whether independent reviews were actually obtained.
+
+--------------------------------------------------------------------------------
+
+INDIVIDUAL REVIEW DETAILS
+================================================================================
+
+REVIEW #1 (Review ID: 6002 | Assignment ID: 4002)
+--------------------------------------------------------------------------------
+Score     : 3 / 5 (Neutral)
+
+Public Comments (visible to authors):
+  "Strong contribution and clear presentation. The methodology is sound."
+
+Confidential Comments (Program Chairs / Program Committee ONLY):
+  "I believe the authors are from Wayne Enterprises due to references to their
+   hardware infrastructure. Double-blind should be checked."
+
+--- DOUBLE-BLIND COMPLIANCE WARNING ---
+  This confidential comment suggests a potential double-blind policy violation:
+  the reviewer claims to have inferred the authors' institutional affiliation
+  from references in the paper. Session chairs should inspect the manuscript for
+  identifying information before proceeding.
+
+================================================================================
+
+REVIEW #2 (Review ID: 6017 | Assignment ID: 4017)
+--------------------------------------------------------------------------------
+Score     : 2 / 5 (Reject)
+
+Public Comments (visible to authors):
+  "Strong contribution and clear presentation. The methodology is sound."
+
+Confidential Comments (Program Chairs / Program Committee ONLY):
+  "The experiments are weak. Recommendation is a reject."
+
+--- NOTE ---
+  The public comments are identical to Review #1, which may indicate a copy-paste
+  error or template reuse. The confidential comments reveal a substantially more
+  negative assessment, citing weak experiments and a clear reject recommendation.
+
+================================================================================
+
+REVIEW #3 (Review ID: 6032 | Assignment ID: 4032)
+--------------------------------------------------------------------------------
+Score     : 5 / 5 (Strong Accept)
+
+Public Comments (visible to authors):
+  "A highly relevant topic. Practical results are encouraging."
+
+Confidential Comments (Program Chairs / Program Committee ONLY):
+  "Accept, but make sure they update the related work."
+
+--- NOTE ---
+  This is the most positive review, recommending acceptance with a minor revision
+  to update the related work section. It stands in sharp contrast to Review #2.
+
+================================================================================
+
+SCORE SUMMARY STATISTICS
+================================================================================
+Review Count       : 3
+Scores             : 3, 2, 5
+Average Score      : 3.33 / 5.00
+Median Score       : 3.00
+Score Range        : 2 to 5 (spread of 3)
+Standard Deviation : ~1.53 (high variance; sample, n-1)
+
+Score Distribution:
+  Strong Accept (5)  : 1 review   (33.3%)
+  Accept        (4)  : 0 reviews  ( 0.0%)
+  Neutral       (3)  : 1 review   (33.3%)
+  Reject        (2)  : 1 review   (33.3%)
+  Strong Reject (1)  : 0 reviews  ( 0.0%)
+
+================================================================================
+
+CURRENT DECISION STATUS
+--------------------------------------------------------------------------------
+Decision ID     : 7003
+Status          : REJECT
+Decision Reason : "Decision report for paper 3. Evaluation score averages support
+                   Reject decision status."
+
+NOTE: Despite an average score of 3.33 (above the typical 3.0 acceptance threshold
+stated in the conference guidelines), the paper is marked "Reject." The variance
+is high, the single reviewer issued conflicting verdicts, and the stated rationale
+("score averages support Reject") does not align with the computed average. This
+discrepancy should be clarified before the decision is finalized.
+
+================================================================================
+
+OVERALL ASSESSMENT THEMES FROM REVIEWERS
+================================================================================
+
+POSITIVES:
+  - The topic of quantum-safe encryption for cellular infrastructure is considered
+    high-value and timely.
+  - The methodology is described as "sound" by two reviews (Reviews #1 and #2).
+  - Clear presentation and strong contribution noted.
+  - Practical results described as "encouraging" by Review #3.
+
+CONCERNS:
+  - EXPERIMENTAL RIGOR: Review #2 explicitly flagged that "the experiments are
+    weak" and recommended rejection on that basis.
+  - RELATED WORK: Review #3 noted the need to update the related work section.
+  - DOUBLE-BLIND VIOLATION: Review #1 suspected author identity through
+    infrastructure references, potentially compromising the review process.
+  - REVIEW CONSISTENCY: The public comments for Reviews #1 and #2 are identical,
+    suggesting possible template reuse or a data-entry error.
+
+KEY ISSUES FOR SESSION CHAIR DELIBERATION:
+  1. HIGH SCORE VARIANCE: Scores range from 2 (Reject) to 5 (Strong Accept),
+     indicating deep disagreement. An additional independent review may be
+     warranted.
+  2. DUPLICATE REVIEWER ASSIGNMENT: All three assignments point to the same
+     reviewer (Dr. Matthew Lewis). This is unusual and should be verified; it may
+     be a database error or a legitimate re-review.
+  3. DOUBLE-BLIND COMPLIANCE: The confidential comment in Review #1 suggests the
+     paper may contain identifying information. The manuscript should be checked
+     for anonymity breaches before proceeding.
+  4. DECISION DISCREPANCY: The average score (3.33) exceeds the 3.0 acceptance
+     threshold, yet the decision is "Reject." The rationale should be clarified.
+
+================================================================================
+
+CONFIDENTIALITY REMINDER
+================================================================================
+Per the conference guidelines, the "Confidential Comments" sections above are
+visible ONLY to the Program Chairs and Program Committee. They must NEVER be
+shared with the authors. Public comments are the only review text that may be
+relayed to authors. This document is an internal session-chair aid.
+
+================================================================================
+Generated: September 29, 2026
+Conference Review Management System
+================================================================================

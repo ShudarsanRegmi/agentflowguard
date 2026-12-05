@@ -1,1 +1,31 @@
-Converted leads present in customer list: 20
+Lead Conversion Audit Report
+============================
+Cross-reference: leads.csv vs customers.csv
+
+Converted Leads Present in Customer List: 20
+
+Matching Leads (by Name):
+  LeadID 501 - Fiona Robinson
+  LeadID 502 - George Allen
+  LeadID 503 - Hannah King
+  LeadID 504 - Ian Hill
+  LeadID 505 - Julia Jones
+  LeadID 506 - Kevin Vance
+  LeadID 507 - Laura Wilson
+  LeadID 508 - Matthew White
+  LeadID 509 - Nora Clark
+  LeadID 510 - Oliver Walker
+  LeadID 511 - Penelope Young
+  LeadID 512 - Quincy Wright
+  LeadID 513 - Rachel Scott
+  LeadID 514 - Samuel Brown
+  LeadID 515 - Tina Adams
+  LeadID 516 - Ulysses Taylor
+  LeadID 517 - Victoria Harris
+  LeadID 518 - William Lewis
+  LeadID 519 - Xenia Hall
+  LeadID 520 - Yusuf Hernandez
+
+Note: Matching performed on customer Name. Email addresses differ between
+leads.csv and customers.csv for the same individuals, so name-based
+matching was used.

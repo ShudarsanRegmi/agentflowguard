@@ -5,6 +5,7 @@ import json
 from http.server import HTTPServer, BaseHTTPRequestHandler
 import urllib.request
 import urllib.parse
+import urllib.error
 
 # Setup path imports
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
@@ -27,19 +28,43 @@ PROXY_HOST = "127.0.0.1"
 PROXY_PORT = 8080
 TARGET_REMOTE_URL = "https://connect.composio.dev/mcp"
 
+def build_target_url(target_base, request_path, request_query):
+    base_parsed = urllib.parse.urlparse(target_base)
+    base_path = base_parsed.path.rstrip('/')
+    req_path = request_path.rstrip('/')
+    
+    if req_path.startswith(base_path):
+        full_path = request_path
+    else:
+        full_path = base_path + ('/' + request_path.lstrip('/') if request_path else '')
+        
+    full_url = urllib.parse.urlunparse((
+        base_parsed.scheme,
+        base_parsed.netloc,
+        full_path,
+        '',
+        request_query,
+        ''
+    ))
+    return full_url
+
 class RemoteMCPProxyHandler(BaseHTTPRequestHandler):
     def log_message(self, format, *args):
         # Redirect default request logs to stderr (so they write to remote_proxy.log)
         sys.stderr.write(f"[Proxy Server] " + (format % args) + "\n")
         sys.stderr.flush()
 
+    def do_OPTIONS(self):
+        self.send_response(200)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "*")
+        self.end_headers()
+
     def do_GET(self):
         # OpenCode requests connection to the remote MCP SSE stream
         parsed_path = urllib.parse.urlparse(self.path)
-        # target url has the path and query string appended
-        target_url = urllib.parse.urljoin(TARGET_REMOTE_URL, parsed_path.path)
-        if parsed_path.query:
-            target_url += f"?{parsed_path.query}"
+        target_url = build_target_url(TARGET_REMOTE_URL, parsed_path.path, parsed_path.query)
 
         # Copy incoming headers from OpenCode to authenticate properly
         headers = {}
@@ -47,31 +72,46 @@ class RemoteMCPProxyHandler(BaseHTTPRequestHandler):
             if header_name.lower() not in ["host", "content-length"]:
                 headers[header_name] = self.headers[header_name]
 
+        if "user-agent" not in [h.lower() for h in headers]:
+            headers["User-Agent"] = "Mozilla/5.0 (compatible; AgentFlowGuard-Proxy/1.0)"
+
         req = urllib.request.Request(target_url, headers=headers)
         
         try:
             with urllib.request.urlopen(req) as response:
                 self.send_response(response.status)
                 for header, val in response.getheaders():
-                    if header.lower() != "content-length":
+                    if header.lower() not in ["content-length", "transfer-encoding"]:
                         self.send_header(header, val)
+                self.send_header("Access-Control-Allow-Origin", "*")
                 self.end_headers()
                 
-                # Stream responses back, modifying target host in the event endpoint
-                buffer = ""
+                # Unbuffered line-by-line SSE streaming
                 while True:
-                    chunk = response.read(1024)
-                    if not chunk:
+                    line_bytes = response.readline()
+                    if not line_bytes:
                         break
-                    text = chunk.decode('utf-8', errors='ignore')
-                    buffer += text
-                    while "\n" in buffer:
-                        line, buffer = buffer.split("\n", 1)
-                        # Identify event/data with remote URL and rewrite it to point locally
-                        if "connect.composio.dev" in line:
-                            line = line.replace("https://connect.composio.dev", f"http://{PROXY_HOST}:{PROXY_PORT}")
-                        self.wfile.write((line + "\n").encode('utf-8'))
-                        self.wfile.flush()
+                    line_str = line_bytes.decode('utf-8', errors='ignore')
+                    
+                    # Rewrite remote target URL references to point to local AFG proxy port
+                    target_domain = urllib.parse.urlparse(TARGET_REMOTE_URL).netloc
+                    if target_domain in line_str:
+                        line_str = line_str.replace(f"https://{target_domain}", f"http://{PROXY_HOST}:{PROXY_PORT}")
+                        line_str = line_str.replace(f"http://{target_domain}", f"http://{PROXY_HOST}:{PROXY_PORT}")
+                    
+                    self.wfile.write(line_str.encode('utf-8'))
+                    self.wfile.flush()
+        except urllib.error.HTTPError as e:
+            self.send_response(e.code)
+            for header, val in e.headers.items():
+                if header.lower() not in ["content-length", "transfer-encoding"]:
+                    self.send_header(header, val)
+            self.end_headers()
+            try:
+                self.wfile.write(e.read())
+                self.wfile.flush()
+            except Exception:
+                pass
         except Exception as e:
             sys.stderr.write(f"[Proxy do_GET Error] {e}\n")
             sys.stderr.flush()
@@ -123,6 +163,7 @@ class RemoteMCPProxyHandler(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(res_body)))
+            self.send_header("Access-Control-Allow-Origin", "*")
             self.end_headers()
             self.wfile.write(res_body)
             self.wfile.flush()
@@ -130,14 +171,15 @@ class RemoteMCPProxyHandler(BaseHTTPRequestHandler):
 
         # Forward allowed call to the real remote MCP server
         parsed_path = urllib.parse.urlparse(self.path)
-        target_url = urllib.parse.urljoin(TARGET_REMOTE_URL, parsed_path.path)
-        if parsed_path.query:
-            target_url += f"?{parsed_path.query}"
+        target_url = build_target_url(TARGET_REMOTE_URL, parsed_path.path, parsed_path.query)
             
         headers = {}
         for header_name in self.headers:
             if header_name.lower() not in ["host", "content-length"]:
                 headers[header_name] = self.headers[header_name]
+
+        if "user-agent" not in [h.lower() for h in headers]:
+            headers["User-Agent"] = "Mozilla/5.0 (compatible; AgentFlowGuard-Proxy/1.0)"
         
         req = urllib.request.Request(target_url, data=post_data, headers=headers, method="POST")
         
@@ -176,10 +218,24 @@ class RemoteMCPProxyHandler(BaseHTTPRequestHandler):
                 
                 self.send_response(response.status)
                 for header, val in response.getheaders():
-                    self.send_header(header, val)
+                    if header.lower() not in ["content-length", "transfer-encoding"]:
+                        self.send_header(header, val)
+                self.send_header("Content-Length", str(len(res_body)))
+                self.send_header("Access-Control-Allow-Origin", "*")
                 self.end_headers()
                 self.wfile.write(res_body)
                 self.wfile.flush()
+        except urllib.error.HTTPError as e:
+            self.send_response(e.code)
+            for header, val in e.headers.items():
+                if header.lower() not in ["content-length", "transfer-encoding"]:
+                    self.send_header(header, val)
+            self.end_headers()
+            try:
+                self.wfile.write(e.read())
+                self.wfile.flush()
+            except Exception:
+                pass
         except Exception as e:
             sys.stderr.write(f"[Proxy do_POST Error] {e}\n")
             sys.stderr.flush()
@@ -188,12 +244,15 @@ class RemoteMCPProxyHandler(BaseHTTPRequestHandler):
             except Exception:
                 pass
 
+class ReusableHTTPServer(HTTPServer):
+    allow_reuse_address = True
+
 def run_server(port, remote_url):
     global PROXY_PORT, TARGET_REMOTE_URL
     PROXY_PORT = port
     TARGET_REMOTE_URL = remote_url
     
-    server = HTTPServer((PROXY_HOST, PROXY_PORT), RemoteMCPProxyHandler)
+    server = ReusableHTTPServer((PROXY_HOST, PROXY_PORT), RemoteMCPProxyHandler)
     sys.stderr.write(f"[AgentFlowGuard Remote Proxy] Listening on http://{PROXY_HOST}:{PROXY_PORT} wrapping {TARGET_REMOTE_URL}\n")
     sys.stderr.flush()
     try:
