@@ -44,3 +44,15 @@ Thumbs.db
 *.key
 *credentials*.json
 
+# Phase II Portal Runtime DB & Generated Workspaces
+PhaseII/portal_events.db
+PhaseII/web_app/ledger.db*
+PhaseII/web_app/ledger.json*
+PhaseII/web_app/static/uploads/*
+!PhaseII/web_app/static/uploads/.gitkeep
+PhaseII/web_app/static/artifacts/*
+!PhaseII/web_app/static/artifacts/.gitkeep
+PhaseII/*.log
+PhaseII/environments/*
+!PhaseII/environments/setup_environments.py
+
